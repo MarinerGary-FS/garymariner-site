@@ -96,7 +96,7 @@ export function FlagshipExperience() {
         Skip the opening
       </a>
 
-      <Link href="/forge-preview/flagship" className={s.mark} aria-label="Gary L. Mariner II, home">
+      <Link href="/" className={s.mark} aria-label="Gary L. Mariner II, home">
         <span>G</span>
         <span>L</span>
         <span>M</span>
