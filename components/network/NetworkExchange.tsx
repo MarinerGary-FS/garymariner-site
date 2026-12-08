@@ -19,9 +19,11 @@ type Props = {
   onDismiss: () => void
   draft: ExchangeDraft
   onDraft: (draft: ExchangeDraft) => void
+  /** Send the details straight to Gary through the site; falls back to the email-app handoff. */
+  direct?: boolean
 }
 
-export function NetworkExchange({ theme, invitation, onExchange, onDismiss, draft, onDraft }: Props) {
+export function NetworkExchange({ theme, invitation, onExchange, onDismiss, draft, onDraft, direct = false }: Props) {
   const st = { ...styles, ...theme?.styles } as typeof styles
   const primary = theme?.primary ?? socialPrimaryAction
   const secondary = theme?.secondary ?? socialSecondaryAction
@@ -32,6 +34,11 @@ export function NetworkExchange({ theme, invitation, onExchange, onDismiss, draf
   const nameInput = useRef<HTMLInputElement>(null)
   const text = useRef<HTMLTextAreaElement>(null)
   const generation = useRef(0)
+  const openedAt = useRef(0)
+  const honeypot = useRef<HTMLInputElement>(null)
+  const [sending, setSending] = useState(false)
+  const [sent, setSent] = useState('')
+  useEffect(() => { if (!invitation) openedAt.current = Date.now() }, [invitation])
   const previousInvitation = useRef(invitation)
   useEffect(() => {
     if (previousInvitation.current && !invitation) nameInput.current?.focus({ preventScroll: true })
@@ -66,6 +73,37 @@ export function NetworkExchange({ theme, invitation, onExchange, onDismiss, draf
     setNotice('Your email app may open. Review and send the message yourself. If nothing opens, copy your details below. Your entries remain here.')
     window.location.href = result.href
   }
+  async function send() {
+    if (sending) return
+    const result = prepare()
+    if (!result.details) return
+    setSending(true)
+    setNotice('Sending…')
+    try {
+      const response = await fetch('/api/network-exchange', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...draft, website: honeypot.current?.value ?? '', elapsed: Date.now() - openedAt.current }),
+      })
+      if (response.ok) {
+        generation.current++
+        setSent(draft.name.trim().split(/\s+/)[0] || 'there')
+        onDraft({ ...emptyExchangeDraft })
+        setNotice('')
+        return
+      }
+      if (response.status === 422) {
+        setNotice('Review the highlighted fields. Your entries are still here.')
+        return
+      }
+      throw new Error(String(response.status))
+    } catch {
+      setNotice('That didn’t go through from here, so your email app will open with the details instead.')
+      handoff()
+    } finally {
+      setSending(false)
+    }
+  }
   async function copy() {
     const result = prepare()
     if (!result.details) return
@@ -86,6 +124,45 @@ export function NetworkExchange({ theme, invitation, onExchange, onDismiss, draf
     setErrors({}); setManual(''); setNotice('Fields cleared. This does not remove anything already copied to your clipboard or email app.')
     nameInput.current?.focus()
   }
+  if (direct && sent) return <div className={st.exchangeContent} role="status">
+    <p>Thanks, {sent}. Your details are on their way to Gary.</p>
+    <button type="button" className={secondary} onClick={() => { setSent(''); onDismiss() }}>Done</button>
+  </div>
+
+  if (direct && invitation) return <div className={st.exchangeContent}>
+    <p>Want Gary to have your details too? Leave your name, how to reach you and where you met.</p>
+    <button type="button" className={primary} onClick={onExchange}>Share My Details</button>
+    <button type="button" className={secondary} onClick={onDismiss}>Not Now</button>
+    <p className={st.exchangePrivacy}>Saving Gary’s contact never requires sharing yours.</p>
+  </div>
+
+  if (direct) return <form className={st.exchangeForm} noValidate onSubmit={(event) => { event.preventDefault(); void send() }} aria-describedby="exchange-privacy">
+    <p id="exchange-privacy" className={st.exchangePrivacy}>Your details go only to Gary, by email. No mailing lists.</p>
+    {Object.keys(errors).length > 0 && <div ref={summary} tabIndex={-1} role="alert" className={st.errorSummary}>
+      <p>Check your details:</p>
+      <ul>{(Object.keys(errors) as (keyof ExchangeDraft)[]).map(key => <li key={key}><a href={`#exchange-${key}`}>{errors[key]}</a></li>)}</ul>
+    </div>}
+    {(['name', 'email', 'phone', 'context'] as const).map(key => <div key={key} className={st.field}>
+      <label htmlFor={`exchange-${key}`}>{({ name: 'Name', email: 'Email', phone: 'Phone (optional)', context: 'Where we met' })[key]}</label>
+      {key === 'context' ? <textarea id={`exchange-${key}`} rows={2} maxLength={600} placeholder="The event, the place, or what we talked about" value={draft[key]} onChange={event => change(key, event.target.value)} aria-invalid={!!errors[key]} aria-describedby={errors[key] ? `exchange-${key}-error` : undefined} />
+        : <input ref={key === 'name' ? nameInput : undefined} id={`exchange-${key}`} type={key === 'email' ? 'email' : key === 'phone' ? 'tel' : 'text'} autoComplete={key === 'name' ? 'name' : key === 'email' ? 'email' : 'tel'} required={key !== 'phone'} maxLength={key === 'name' ? 120 : key === 'email' ? 254 : 40} value={draft[key]} onChange={event => change(key, event.target.value)} aria-invalid={!!errors[key]} aria-describedby={errors[key] ? `exchange-${key}-error` : undefined} />}
+      {errors[key] && <p id={`exchange-${key}-error`} className={st.fieldError}>{errors[key]}</p>}
+    </div>)}
+    <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+      <label htmlFor="exchange-website">Website</label>
+      <input ref={honeypot} id="exchange-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+    </div>
+    <div className={st.exchangeActions}>
+      <button type="submit" className={primary} disabled={sending}>{sending ? 'Sending…' : 'Send to Gary'}</button>
+      <button type="button" className={secondary} onClick={clear}>Clear</button>
+    </div>
+    <p role="status" aria-atomic="true" className={st.exchangePrivacy}>{notice}</p>
+    {manual && <div className={st.field}>
+      <label htmlFor="exchange-copy">Your details, if you’d rather paste them into a message</label>
+      <textarea ref={text} id="exchange-copy" value={manual} readOnly rows={6} />
+    </div>}
+  </form>
+
   if (invitation) return <div className={st.exchangeContent}>
     <p>Would you like to exchange details? Saving Gary’s contact does not require sharing yours.</p>
     <button type="button" className={primary} onClick={onExchange}>Exchange Details</button>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import { SocialSheet } from '@/components/flagship/SocialSheet'
+import { SocialStage } from '@/components/flagship/SocialStage'
 
-// Review route for the blueprint link-in-bio page. Replaces /social only on approval.
+// Review route for the link-in-bio page. Replaces /social only on approval.
 export const metadata: Metadata = {
   title: 'Gary L. Mariner II · Links',
   description: 'Mariner Nexus, Austell Plaza, the Undugu Foundation and where to follow along.',
@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 }
 
 export default function SocialPreviewPage() {
-  return <SocialSheet />
+  return <SocialStage />
 }

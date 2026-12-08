@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { PerspectiveField } from './PerspectiveField'
+import { FinLight } from './FinLight'
 import { TitleBlock } from './TitleBlock'
 import { EvidenceSystem } from './EvidenceSystem'
 import {
@@ -23,7 +23,6 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v))
 export function FlagshipExperience() {
   const arrivalRef = useRef<HTMLElement | null>(null)
   const translationRef = useRef<HTMLElement | null>(null)
-  const arrivalProgress = useRef(0)
   const [active, setActive] = useState<SheetId>('arrival')
 
   // Scroll progress for the pinned sheets, written to CSS custom properties so
@@ -33,15 +32,14 @@ export function FlagshipExperience() {
     const update = () => {
       raf = 0
       const vh = window.innerHeight
-      for (const [el, ref] of [
-        [arrivalRef.current, arrivalProgress],
-        [translationRef.current, null],
-      ] as const) {
+      for (const el of [
+        arrivalRef.current,
+        translationRef.current,
+      ]) {
         if (!el) continue
         const r = el.getBoundingClientRect()
         const p = clamp(-r.top / Math.max(1, r.height - vh))
         el.style.setProperty('--p', p.toFixed(4))
-        if (ref) ref.current = p
       }
     }
     const onScroll = () => {
@@ -109,7 +107,9 @@ export function FlagshipExperience() {
       {/* A-01 Arrival */}
       <section id="arrival" ref={arrivalRef} className={s.arrival} aria-labelledby="arrival-title">
         <div className={s.arrivalStage}>
-          <PerspectiveField progressRef={arrivalProgress} />
+          <div className={s.arrivalLight}>
+            <FinLight />
+          </div>
           <div className={s.arrivalCopy}>
             <h1 id="arrival-title" className={s.arrivalTitle}>
               <span className={s.arrivalLead}>{arrival.lead}</span>{' '}

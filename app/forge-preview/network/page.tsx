@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import { NetworkSheet } from '@/components/flagship/NetworkSheet'
+import { NetworkingPortal } from '@/components/network/NetworkingPortal'
 
-// Review route for the blueprint business-card page. Replaces /network only on approval.
+// Review route for the business-card page. Replaces /network only on approval.
 export const metadata: Metadata = {
   title: 'Gary L. Mariner II · Save my contact',
   description: 'Good to meet you. Save my contact and keep the conversation going.',
@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 }
 
 export default function NetworkPreviewPage() {
-  return <NetworkSheet />
+  return <NetworkingPortal tone="flagship" />
 }

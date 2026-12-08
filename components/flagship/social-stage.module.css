@@ -1,0 +1,353 @@
+/* /forge-preview/social: the link-in-bio. Large portrait in the fin light,
+   routes below. Blue key light, royal purple fill, red for the first action. */
+
+.root {
+  --bg: #04060d;
+  --fg: #f4f6fc;
+  --fg-2: rgba(226, 232, 250, 0.78);
+  --fg-3: rgba(201, 211, 255, 0.62);
+  --line: rgba(201, 211, 255, 0.16);
+  --red: #d92b23;
+  --red-hi: #ef3b33;
+  --serif: var(--font-newsreader), Georgia, serif;
+  --sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+}
+.root :focus-visible {
+  outline: 3px solid var(--red-hi);
+  outline-offset: 4px;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(92svh, 860px);
+  display: grid;
+  align-items: end;
+}
+.portrait {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  right: 2%;
+  width: min(48%, 700px);
+  pointer-events: none;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 22%, #000 80%, transparent 100%),
+    linear-gradient(0deg, transparent 0%, transparent 10%, #000 40%);
+  mask-composite: intersect;
+  filter: saturate(1.04) contrast(1.05) brightness(0.96);
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+.identity {
+  position: relative;
+  z-index: 2;
+  width: min(1240px, calc(100% - 96px));
+  margin: 0 auto;
+  padding: 0 0 clamp(3rem, 8vh, 5.5rem);
+}
+.kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.kicker::before {
+  content: '';
+  width: 36px;
+  height: 2px;
+  background: var(--red-hi);
+}
+.name {
+  margin: 1rem 0 1.4rem;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(4.2rem, 8vw, 7.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  text-shadow: 0 12px 60px rgba(0, 0, 0, 0.7);
+}
+.name span {
+  display: block;
+}
+.lead {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.5;
+  max-width: 30rem;
+}
+.sub {
+  margin-top: 0.5rem;
+  max-width: 30rem;
+  color: var(--fg-2);
+  line-height: 1.6;
+}
+.actions {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 15rem));
+  gap: 0.8rem;
+}
+.primary,
+.secondary {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0 1.25rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.primary {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 18px 50px -12px rgba(217, 43, 35, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.primary:hover {
+  background: var(--red-hi);
+}
+.secondary {
+  border: 1px solid rgba(201, 211, 255, 0.28);
+  background: rgba(10, 16, 40, 0.5);
+  backdrop-filter: blur(12px);
+  color: var(--fg);
+}
+.secondary:hover {
+  border-color: rgba(201, 211, 255, 0.6);
+}
+
+/* Body */
+.body {
+  position: relative;
+  width: min(1240px, calc(100% - 96px));
+  margin: 0 auto;
+  padding-bottom: 4rem;
+}
+.proof {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.proof > div {
+  padding: 1.3rem 1.2rem 1.2rem 0;
+}
+.proof > div + div {
+  padding-left: 1.4rem;
+  border-left: 1px solid var(--line);
+}
+.proofValue {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1;
+}
+.proofLabel {
+  margin-top: 0.55rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.group {
+  margin: 3rem 0 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 1.5rem 1.5rem 1.6rem;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(90, 120, 255, 0.16), transparent 60%),
+    radial-gradient(90% 80% at 100% 100%, rgba(112, 56, 210, 0.16), transparent 60%),
+    rgba(10, 14, 30, 0.7);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.25s, transform 0.25s;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  left: 1.5rem;
+  top: -1px;
+  width: 40px;
+  height: 2px;
+  background: var(--red-hi);
+}
+.card:hover {
+  border-color: rgba(201, 211, 255, 0.4);
+  transform: translateY(-2px);
+}
+.cardEyebrow {
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.cardName {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--serif);
+  font-size: 1.65rem;
+  line-height: 1.1;
+}
+.cardNote {
+  color: var(--fg-2);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.follow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 1.5rem;
+}
+.chip {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 60px;
+  border-bottom: 1px solid var(--line);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s;
+}
+.chip:hover {
+  border-color: var(--red-hi);
+}
+.handle {
+  color: var(--fg-3);
+  font-weight: 400;
+  font-size: 0.88rem;
+}
+.foot {
+  width: min(1240px, calc(100% - 96px));
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 1.4rem 0 2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--fg-3);
+}
+
+/* Phones: portrait first, the name over its lower edge. */
+@media (max-width: 959px) {
+  .hero {
+    min-height: 0;
+    display: block;
+  }
+  .portrait {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    aspect-ratio: 1 / 1.02;
+    overflow: hidden;
+    mask-image:
+      linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%),
+      linear-gradient(0deg, transparent 0%, transparent 8%, #000 42%);
+  }
+  .portrait img {
+    height: auto;
+  }
+  .kicker,
+  .lead,
+  .sub {
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+  }
+  .identity {
+    width: calc(100% - 40px);
+    margin-top: -5rem;
+    padding-bottom: 2.5rem;
+  }
+  .name {
+    font-size: clamp(3.4rem, 15vw, 4.6rem);
+    margin: 0.7rem 0 1rem;
+  }
+  .lead {
+    font-size: 1.05rem;
+  }
+  .sub {
+    font-size: 0.95rem;
+  }
+  .actions {
+    grid-template-columns: 1fr;
+  }
+  .body,
+  .foot {
+    width: calc(100% - 40px);
+  }
+  .proof {
+    grid-template-columns: 1fr;
+  }
+  .proof > div,
+  .proof > div + div {
+    padding: 0.95rem 0;
+    border-left: 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .proof > div + div {
+    border-top: 1px solid var(--line);
+  }
+  .proofValue {
+    white-space: nowrap;
+    font-size: 1.45rem;
+  }
+  .proofLabel {
+    margin: 0;
+    text-align: right;
+  }
+  .group {
+    margin-top: 2.2rem;
+  }
+  .cards,
+  .follow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .primary,
+  .secondary,
+  .chip {
+    transition: none;
+  }
+}
