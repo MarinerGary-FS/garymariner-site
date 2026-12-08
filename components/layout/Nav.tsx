@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useId } from 'react'
+import { useState, useEffect, useId, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { BookingButton } from '@/components/ui/BookingButton'
@@ -19,6 +19,8 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuId = useId()
+  const toggleRef = useRef<HTMLButtonElement | null>(null)
+  const menuRef = useRef<HTMLDivElement | null>(null)
   const pathname = usePathname()
   const { nav } = siteContent
 
@@ -34,7 +36,20 @@ export function Nav() {
     if (!menuOpen) return
     document.body.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false)
+      if (e.key === 'Escape') {
+        setMenuOpen(false)
+        toggleRef.current?.focus()
+        return
+      }
+      // Keep Tab inside the open menu: after its last item, return to the toggle
+      if (e.key === 'Tab' && !e.shiftKey) {
+        const items = menuRef.current?.querySelectorAll<HTMLElement>('a[href], button')
+        const last = items?.[items.length - 1]
+        if (last && document.activeElement === last) {
+          e.preventDefault()
+          toggleRef.current?.focus()
+        }
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => {
@@ -77,6 +92,7 @@ export function Nav() {
           </BookingButton>
 
           <button
+            ref={toggleRef}
             type="button"
             className={s.toggle}
             onClick={() => setMenuOpen((v) => !v)}
@@ -90,7 +106,7 @@ export function Nav() {
       </header>
 
       {/* Mobile menu */}
-      <div id={menuId} className={s.menu} data-open={menuOpen}>
+      <div ref={menuRef} id={menuId} className={s.menu} data-open={menuOpen}>
         <ul>
           {nav.links.map((link) => (
             <li key={link.href}>
