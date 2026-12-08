@@ -2,6 +2,8 @@
 
 These documents supersede the earlier planning files in `docs/`.
 
+`DESIGN.md` in the repository root (`../../DESIGN.md`) decides colors, typography, layout, shape, depth, motion and component styling. If these documents disagree on those, `DESIGN.md` wins. These documents still guide positioning, narrative and copy.
+
 Implementation priority order:
 
 1. `homepage-scene-architecture.md`
@@ -18,6 +20,6 @@ Implementation priority order:
 12. `experience-implementation-blueprint.md`
 13. `phased-build-system.md`
 
-When conflicts occur, follow the highest document in this hierarchy.
+When these documents conflict with each other, follow the highest document in this hierarchy, except on the design topics above, where `DESIGN.md` decides.
 
 Legacy docs may be consulted only for supporting proof, case-study details, or historical context. They do not control visual direction, experience architecture, copy tone, motion, environment, component structure, or conversion language.
