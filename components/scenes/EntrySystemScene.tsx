@@ -1,3 +1,4 @@
+import { FinLightBackground } from '@/components/environment/FinLightBackground'
 import { SceneContainer } from '@/components/experience/SceneContainer'
 import { SceneHeader } from '@/components/experience/SceneHeader'
 import { DisplayStatement } from '@/components/typography/DisplayStatement'
@@ -7,7 +8,12 @@ const scene = homeScenes[0]
 
 export function EntrySystemScene() {
   return (
-    <SceneContainer id="entry-system" tone="entry" density="low">
+    <SceneContainer
+      id="entry-system"
+      tone="entry"
+      density="low"
+      background={<FinLightBackground />}
+    >
       <div className="max-w-5xl">
         <div>
           <SceneHeader index={scene.index} label={scene.label} />
