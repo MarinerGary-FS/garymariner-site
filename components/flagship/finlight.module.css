@@ -1,0 +1,156 @@
+/* Fin light, from PR 4: a slow light passing behind vertical fins, recolored
+   to blue and royal purple. Transform and opacity only. */
+
+.field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, #04060d, #080d1c);
+}
+.source {
+  position: absolute;
+  inset: 0;
+  animation: wake 3.2s ease-out both;
+}
+.key,
+.fill {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+.key {
+  top: -22%;
+  right: -6vw;
+  width: 64vw;
+  height: 130%;
+  background: radial-gradient(
+    closest-side,
+    rgba(150, 175, 255, 0.78),
+    rgba(80, 115, 235, 0.42) 38%,
+    rgba(52, 72, 170, 0.14) 68%,
+    transparent
+  );
+  animation: pass 28s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+.fill {
+  right: -14vw;
+  bottom: -34%;
+  width: 50vw;
+  height: 95%;
+  background: radial-gradient(
+    closest-side,
+    rgba(120, 66, 220, 0.5),
+    rgba(98, 50, 190, 0.18) 55%,
+    transparent
+  );
+  animation: rise 22s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+.fins {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+.fin {
+  flex-basis: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(4, 6, 13, 0.98),
+    rgba(4, 6, 13, 0.86) 34%,
+    rgba(4, 6, 13, 0.5) 78%,
+    rgba(4, 6, 13, 0.14) 98%,
+    rgba(4, 6, 13, 0.9)
+  );
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4, 6, 13, 0.94), rgba(4, 6, 13, 0.66) 38%, transparent 78%),
+    linear-gradient(180deg, rgba(4, 6, 13, 0.7), transparent 26%, transparent 62%, #04060d);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Brief variant: one slow pass of the key light, then it settles. */
+.field[data-variant='brief'] .key {
+  animation: pass 9s cubic-bezier(0.45, 0, 0.55, 1) 1 both;
+}
+.field[data-variant='brief'] .fill {
+  animation: rise 9s cubic-bezier(0.45, 0, 0.55, 1) 1 both;
+}
+.field[data-variant='brief'] .shade {
+  background:
+    linear-gradient(90deg, rgba(4, 6, 13, 0.9), rgba(4, 6, 13, 0.45) 42%, transparent 70%),
+    linear-gradient(180deg, rgba(4, 6, 13, 0.5), transparent 22%, transparent 68%, #04060d);
+}
+
+/* Centered variant: the light sits behind a subject instead of off to the right. */
+.field[data-variant='portrait'] .shade {
+  background:
+    linear-gradient(90deg, rgba(4, 6, 13, 0.92), rgba(4, 6, 13, 0.55) 40%, transparent 70%),
+    linear-gradient(180deg, rgba(4, 6, 13, 0.5), transparent 22%, transparent 70%, #04060d);
+}
+
+@keyframes wake {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pass {
+  from {
+    transform: translate3d(10%, -4%, 0);
+  }
+  to {
+    transform: translate3d(-38%, 8%, 0);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translate3d(0, 12%, 0);
+  }
+  to {
+    transform: translate3d(-22%, -16%, 0);
+  }
+}
+
+/* Phones: a still composition, fewer fins. */
+@media (max-width: 767px) {
+  .key,
+  .fill {
+    animation: none;
+  }
+  .key {
+    top: 2%;
+    right: -40vw;
+    width: 130vw;
+    height: 80%;
+  }
+  .fill {
+    right: -40vw;
+    bottom: -14%;
+    width: 100vw;
+    height: 60%;
+  }
+  .fin:nth-child(-n + 11) {
+    display: none;
+  }
+  .shade,
+  .field[data-variant='portrait'] .shade {
+    background:
+      linear-gradient(90deg, rgba(4, 6, 13, 0.8), rgba(4, 6, 13, 0.3) 70%, transparent),
+      linear-gradient(180deg, rgba(4, 6, 13, 0.6), transparent 26%, transparent 55%, #04060d);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .source,
+  .key,
+  .fill {
+    animation: none;
+  }
+}

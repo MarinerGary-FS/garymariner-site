@@ -1,0 +1,317 @@
+/* /forge-preview/social: the link-in-bio, kept as simple as the business card.
+   Portrait in a brief fin-light pass, one red action, a short list of routes. */
+
+.root {
+  --fg: #f4f6fc;
+  --fg-2: rgba(226, 232, 250, 0.8);
+  --fg-3: rgba(201, 211, 255, 0.66);
+  --line: rgba(201, 211, 255, 0.2);
+  --red: #d92b23;
+  --red-hi: #ef3b33;
+  --serif: var(--font-newsreader), Georgia, serif;
+  --sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  background: #04060d;
+  color: var(--fg);
+  font-family: var(--sans);
+}
+.root :focus-visible {
+  outline: 3px solid var(--red-hi);
+  outline-offset: 4px;
+}
+.room {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mast,
+.hero,
+.foot {
+  width: calc(100% - 96px);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.mast {
+  position: relative;
+  z-index: 3;
+  min-height: 88px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.mast a {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.mast span {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: #c9d3ff;
+}
+
+.hero {
+  position: relative;
+  flex: 1;
+  min-height: max(640px, calc(100svh - 168px));
+}
+.portrait {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  right: -4%;
+  width: min(56%, 800px);
+  pointer-events: none;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 22%, #000 82%, transparent 100%),
+    linear-gradient(0deg, transparent 0%, transparent 9%, #000 38%);
+  mask-composite: intersect;
+  filter: saturate(1.04) contrast(1.05) brightness(0.95);
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #04060d 0%, rgba(4, 6, 13, 0.7) 30%, transparent 58%),
+    radial-gradient(ellipse at 95% 85%, rgba(112, 56, 210, 0.26), transparent 50%);
+}
+.identity {
+  position: relative;
+  z-index: 2;
+  width: 50%;
+  max-width: 620px;
+  padding: clamp(64px, 9vh, 130px) 0 44px;
+}
+.kicker {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c9d3ff;
+}
+.name {
+  margin: 20px 0 22px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(76px, 8vw, 120px);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  text-shadow: 0 10px 50px rgba(0, 0, 0, 0.6);
+}
+.name span {
+  display: block;
+}
+.lead {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.threshold {
+  position: relative;
+  max-width: 500px;
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.threshold::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 64px;
+  height: 2px;
+  background: var(--red-hi);
+}
+.primary {
+  display: flex;
+  width: 100%;
+  min-height: 60px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-radius: 12px;
+  background: var(--red);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  box-shadow: 0 18px 50px -12px rgba(217, 43, 35, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: background 0.2s;
+}
+.primary:hover {
+  background: var(--red-hi);
+}
+.paths {
+  margin-top: 14px;
+  display: grid;
+}
+.paths a {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  color: #e1e8f2;
+  transition: color 0.18s, border-color 0.18s;
+}
+.paths a:hover {
+  color: #fff;
+  border-color: var(--red-hi);
+}
+.utility {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+.utility a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--fg-2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.utility a:hover {
+  color: #fff;
+}
+.foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 72px;
+  border-top: 1px solid rgba(201, 211, 255, 0.14);
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+@media (max-width: 959px) {
+  .mast,
+  .hero,
+  .foot {
+    width: calc(100% - 64px);
+  }
+  .mast {
+    min-height: 76px;
+  }
+  .hero {
+    min-height: 0;
+  }
+  .portrait {
+    bottom: auto;
+    right: -5%;
+    width: 440px;
+    max-width: 78vw;
+  }
+  .hero::after {
+    background:
+      linear-gradient(0deg, #04060d 0%, #04060d 28%, transparent 72%),
+      radial-gradient(ellipse at 100% 55%, rgba(112, 56, 210, 0.28), transparent 55%);
+  }
+  .portrait img {
+    height: auto;
+  }
+  .identity {
+    width: 100%;
+    max-width: none;
+    padding-top: 390px;
+    padding-bottom: 24px;
+  }
+  .name {
+    font-size: 80px;
+    margin-top: 12px;
+  }
+}
+@media (max-width: 639px) {
+  .mast,
+  .hero,
+  .foot {
+    width: calc(100% - 40px);
+  }
+  .mast {
+    min-height: 64px;
+  }
+  .mast a {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+  .mast span {
+    font-size: 16px;
+  }
+  .portrait {
+    right: -12%;
+    width: 86vw;
+    max-width: 360px;
+  }
+  .identity {
+    padding-top: clamp(250px, 76vw, 310px);
+    padding-bottom: 20px;
+  }
+  .kicker {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+  .name {
+    font-size: clamp(54px, 16.2vw, 68px);
+    line-height: 0.92;
+    margin: 10px 0 14px;
+  }
+  .lead {
+    font-size: 15px;
+  }
+  .threshold {
+    margin-top: 22px;
+    padding-top: 20px;
+  }
+  .primary {
+    min-height: 56px;
+    padding: 14px 20px;
+    font-size: 16px;
+  }
+  .paths {
+    margin-top: 8px;
+  }
+  .paths a {
+    min-height: 50px;
+    font-size: 14px;
+  }
+  .utility {
+    margin-top: 12px;
+  }
+  .foot {
+    min-height: 62px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary,
+  .paths a {
+    transition: none;
+  }
+}
