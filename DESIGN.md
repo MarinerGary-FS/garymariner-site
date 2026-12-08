@@ -3,20 +3,22 @@ version: alpha
 name: GaryMariner.com
 description: "The drawing set: a dark architectural drawing lit by one slow light, with a single red accent."
 colors:
-  primary: "#F3F6FC"
-  secondary: "rgba(235, 242, 255, 0.78)"
+  primary: "#E8F8FF"
+  secondary: "rgba(232, 248, 255, 0.78)"
   tertiary: "#EF3B33"
-  neutral: "#04060D"
-  surface: "#070B18"
-  on-surface: "#F3F6FC"
-  text-quiet: "rgba(235, 242, 255, 0.58)"
-  line: "rgba(235, 242, 255, 0.16)"
-  line-strong: "rgba(235, 242, 255, 0.34)"
+  neutral: "#04091A"
+  surface: "#071026"
+  on-surface: "#E8F8FF"
+  text-quiet: "rgba(232, 248, 255, 0.58)"
+  line: "rgba(232, 248, 255, 0.16)"
+  line-strong: "rgba(232, 248, 255, 0.34)"
   action: "#D92B23"
   action-hover: "#B9221B"
   on-action: "#FFFFFF"
   periwinkle: "#C9D3FF"
-  light-blue: "#5A78FF"
+  deep-blue: "#14325C"
+  mid-blue: "#2A5FA0"
+  glow: "#5AAED3"
   light-purple: "#7038D2"
   error: "#FECACA"
 typography:
@@ -148,17 +150,19 @@ The site is an architect's drawing set, read in the dark. Pages are sheets, sect
 
 It should feel calm, exact and human. A visitor should think "this is composed and alive", never "cool animations". It is not a startup page, a SaaS dashboard, an influencer page or an AI showcase.
 
-**Scope:** this describes the homepage, `/social` and `/network`. `/contact`, with its shared nav and footer, still has the previous look. See "Legacy styles" at the end.
+**Scope:** this describes the homepage, `/social`, `/network` and `/contact` with its nav and footer. Older code that still carries the previous look is listed under "Legacy styles" at the end.
 
 ## Colors
 
-Near-black navy, cool white, and one red. Blue and purple exist only as light.
+The Northern Star palette: near-black navy, ice white, and one red. Blue and purple exist only as light, a cold glow rising out of the dark.
 
-- **Ink (`neutral`, `surface`):** the ground. Sheets run from `surface` down to `neutral`.
-- **Cool white (`primary`):** headlines and key text. `secondary` is for supporting copy and `text-quiet` for captions and indexes.
+- **Ink (`neutral`, `surface`):** the ground. `surface` is for overlays and sheets that sit above the page.
+- **Ice white (`primary`):** headlines and key text. `secondary` is for supporting copy and `text-quiet` for captions and indexes.
 - **Signal red (`tertiary`):** where you are, what is active, and the one route that matters. Use it for thin lines, ticks, markers, arrows and the primary route.
 - **Action red (`action`):** the fill behind white button text. It is darker than signal red so the text stays readable (4.9:1). On hover it darkens to `action-hover` (6.4:1). Don't lighten it to signal red on hover: white text drops to 3.9:1.
-- **Blue and purple light (`light-blue`, `light-purple`):** low-opacity radial gradients, with blue from above and purple low on the right. Never use them for text, borders or buttons.
+- **Northern Star light (`deep-blue`, `mid-blue`, `glow`):** low-opacity gradients that rise from below: behind the fins, at the foot of each sheet and under overlays. On the homepage each sheet's rising light is a little stronger than the last, so the page brightens as you scroll. `glow` is only the bright core of the fin light and of the light behind portraits.
+- **Royal purple light (`light-purple`):** a low-opacity falloff low on the right.
+- Never use the blues, `glow` or purple for text, borders or buttons.
 - **Periwinkle:** small labels on `/social` and `/network` only.
 
 Keep red rare. If two things on one screen compete in red, one of them is wrong.
@@ -200,7 +204,7 @@ Backdrop blur belongs to the fixed title block and overlays such as the `/networ
 
 ## Shapes
 
-Drawn things have square corners: sheets, the title block, rules and diagrams. Things you press or type into on `/social` and `/network` are softened: 12px for buttons, 16px for form fields. Circles are only for small markers, such as the diagram stations and the dots in the G·L·M monogram.
+Drawn things have square corners: sheets, the title block, rules and diagrams. Things you press or type into on `/social`, `/network` and `/contact` are softened: 12px for buttons, 16px for form fields. Circles are only for small markers, such as the diagram stations and the dots in the G·L·M monogram.
 
 ## Motion & Micro-interaction
 
@@ -232,7 +236,7 @@ Animate `transform` and `opacity` where possible. Use CSS before adding a librar
 - **Title block:** `@components/flagship/TitleBlock.tsx`. The homepage navigation. It names the current sheet, shows progress in red ticks and opens the sheet index.
 - **Evidence diagram:** `@components/flagship/EvidenceSystem.tsx`. A line with stations. The selected station is red, with its detail below.
 - **Routes:** full-width rows with a serif label, a short note and an arrow, divided by hairlines. The first is red. Use these on the homepage in place of buttons.
-- **Primary action:** one filled red button per view, on `/social` and `/network`. Other choices are plain rows beneath it.
+- **Primary action:** one filled red button per view, on `/social`, `/network` and `/contact`. Other choices are plain rows, outlined buttons or text links.
 - **Fields:** visible labels above, at least 48px tall, with 16px text. Errors say what to fix.
 - **Focus:** always a visible red outline with a 4px offset. Use 3px for new work.
 
@@ -248,13 +252,11 @@ Homepage styles live in `@components/flagship/flagship.module.css`.
 - Don't picture AI as robots, brains, neural networks, circuits or code rain.
 - Don't use particles, cursor trails, typewriter text, bouncing, spinning or pulsing buttons.
 - Don't use gradient text, neon glows or stock photography.
-- Don't add gold, amber, cyan or a second accent color.
+- Don't add gold, amber or a second accent color. `glow` is light, never an accent: no pale-blue or cyan text, lines or buttons.
 
 ## Legacy styles
 
 These are still in the code. Don't copy them into new work.
 
 - Tokens in `@lib/design-tokens.ts` and `@app/globals.css`: obsidian, ivory, sapphire `#5B7FFF` and cyan `#58C4DD`. Classes named "gold" actually render sapphire.
-- The sapphire button, bold serif headings and bordered cards on `/contact`.
 - The Inter fonts, color values and 8–40px corner radii in `@docs/source-of-truth/design-token-system.md`. Its principles on restraint still apply.
-- The comment at the top of `flagship.module.css` that describes warm graphite and amber. The code below it is navy and red.
