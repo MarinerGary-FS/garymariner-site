@@ -115,3 +115,69 @@
 @media (prefers-reduced-motion: reduce) {
   .secondaryPaths > :is(a,button) { transition: none; }
 }
+
+/* ===== Flagship tone (redesign candidate, /forge-preview/network) =====
+   No reveal here: the card has to work the instant it opens. Blue key light
+   behind the portrait, royal purple fill, red for the one action that matters. */
+.root[data-tone='flagship'] { background: #04060d; }
+.root[data-tone='flagship'] :global(.social-mesh) {
+  background:
+    radial-gradient(ellipse at 78% 22%, rgb(90 120 255 / .30), transparent 42%),
+    radial-gradient(ellipse at 96% 86%, rgb(112 56 210 / .32), transparent 40%),
+    radial-gradient(ellipse at 8% 100%, rgb(40 60 150 / .22), transparent 40%),
+    linear-gradient(180deg, #04060d, #070b18 60%, #04060d);
+}
+.root[data-tone='flagship'] :global(.social-particles) { opacity: .14; }
+.root[data-tone='flagship'] :focus-visible { outline-color: #ef3b33; }
+.root[data-tone='flagship'] .masthead > span { color: #c9d3ff; }
+.root[data-tone='flagship'] .eyebrow { color: #c9d3ff; }
+.root[data-tone='flagship'] .connectionThreshold { border-top-color: rgb(201 211 255 / .32); }
+.root[data-tone='flagship'] .connectionThreshold::before { background: #ef3b33; width: 64px; }
+.root[data-tone='flagship'] .name { text-shadow: 0 10px 50px rgb(0 0 0 / .6); }
+.root[data-tone='flagship'] .saveContact,
+.root[data-tone='flagship'] .exchangeActions > button[type='submit'],
+.root[data-tone='flagship'] .exchangeContent > button:first-of-type {
+  background: #d92b23;
+  color: #fff;
+  box-shadow: 0 18px 50px -12px rgb(217 43 35 / .55), inset 0 1px 0 rgb(255 255 255 / .22);
+}
+.root[data-tone='flagship'] .saveContact:hover,
+.root[data-tone='flagship'] .exchangeActions > button[type='submit']:hover,
+.root[data-tone='flagship'] .exchangeContent > button:first-of-type:hover { background: #ef3b33; }
+.root[data-tone='flagship'] .secondaryPaths > :is(a,button):hover { color: #fff; border-color: #ef3b33; }
+.root[data-tone='flagship'] .signalRoom::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 4%;
+  right: 4%;
+  width: min(52%, 760px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side, rgb(120 150 255 / .34), rgb(80 100 230 / .14) 55%, transparent),
+    radial-gradient(closest-side at 70% 85%, rgb(120 60 220 / .3), transparent);
+  filter: blur(10px);
+}
+/* Tone the studio-gray backdrop toward the room, and fade the bottom of the
+   photo far enough that its corner mark never shows. */
+.root[data-tone='flagship'] .portraitField {
+  filter: saturate(1.05) contrast(1.04);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 20%, #000 82%, transparent 100%), linear-gradient(0deg, transparent 0%, transparent 9%, #000 36%, #000 100%);
+}
+.root[data-tone='flagship'] .portraitAtmosphere {
+  background:
+    linear-gradient(90deg, #04060d 0%, rgb(4 6 13 / .72) 30%, transparent 58%),
+    linear-gradient(0deg, #04060d 0%, transparent 30%),
+    radial-gradient(ellipse at 90% 80%, rgb(112 56 210 / .28), transparent 50%),
+    linear-gradient(180deg, rgb(30 50 140 / .18), transparent 60%);
+}
+@media (max-width: 959px) {
+  .root[data-tone='flagship'] .portraitAtmosphere {
+    background:
+      linear-gradient(0deg, #04060d 0%, #04060d 25%, transparent 74%),
+      radial-gradient(ellipse at 100% 60%, rgb(112 56 210 / .3), transparent 55%),
+      linear-gradient(180deg, rgb(30 50 140 / .2), transparent 60%);
+  }
+  .root[data-tone='flagship'] .signalRoom::before { top: 0; right: -10%; width: 90vw; }
+}

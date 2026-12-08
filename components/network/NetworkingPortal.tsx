@@ -55,7 +55,12 @@ const personalChannels = [
 
 type Panel = 'exchange' | 'social'
 
-export function NetworkingPortal() {
+/**
+ * tone="flagship" is the redesign candidate (red, blue and royal purple light,
+ * details sent straight to Gary). The default renders the live page unchanged.
+ */
+export function NetworkingPortal({ tone }: { tone?: 'flagship' } = {}) {
+  const flagship = tone === 'flagship'
   const [panel, setPanel] = useState<Panel | null>(null)
   const [invitation, setInvitation] = useState(false)
   const [draft, setDraft] = useState<ExchangeDraft>({ ...emptyExchangeDraft })
@@ -111,7 +116,7 @@ export function NetworkingPortal() {
   }
 
   return (
-    <div className={`${styles.root} social-portal relative min-h-screen overflow-hidden bg-[#030405] text-white`}
+    <div className={`${styles.root} social-portal relative min-h-screen overflow-hidden bg-[#030405] text-white`} data-tone={tone}
       onFocusCapture={(event) => {
         if (!panel || event.target === triggerRef.current) return
         const drawer = document.getElementById(`network-${panel}`)
@@ -154,6 +159,11 @@ export function NetworkingPortal() {
                   onKeyDown={(event) => closeOnEscape(event, panel === 'social', () => dismiss())}>
                   Social Connections <ArrowUpRight size={18} aria-hidden="true" />
                 </button>
+                {flagship && <button type="button" aria-expanded={panel === 'exchange' && !invitation} aria-controls="network-exchange"
+                  onClick={(event) => { triggerRef.current = event.currentTarget; setInvitation(false); setPanel('exchange') }}
+                  onKeyDown={(event) => closeOnEscape(event, panel === 'exchange', () => dismiss())}>
+                  Leave Your Details <ArrowUpRight size={18} aria-hidden="true" />
+                </button>}
                 <a href="https://www.marinernexus.com/start" target="_blank" rel="noopener noreferrer">
                   Explore Mariner Nexus <ArrowUpRight size={18} aria-hidden="true" />
                   <span className={styles.srOnly}> (opens in a new tab)</span>
@@ -180,14 +190,14 @@ export function NetworkingPortal() {
         <footer className={styles.footer}>
           <span>© Gary L. Mariner II</span>
           <a href={networkEmailHref}>Prefer email?<span className={styles.srOnly}> Opens your email app; you send the message yourself.</span></a>
-          <span>No automatic collection. Just connection.</span>
+          <span>{flagship ? 'Nothing is collected unless you choose to share it.' : 'No automatic collection. Just connection.'}</span>
         </footer>
       </div>
 
       {panel && <SocialDrawer key={panel} id={`network-${panel}`} className={styles.drawerBackdrop} closeRef={closeRef}
         onClose={() => dismiss()} trackClicks={false} channels={personalChannels} announceNewTab
         eyebrow={panel === 'exchange' ? 'Continue the conversation' : 'Personal connections'}
-        title={panel === 'exchange' ? invitation ? 'Keep the conversation going.' : 'Exchange Details' : 'Connect in your own way.'}
+        title={panel === 'exchange' ? invitation ? 'Keep the conversation going.' : flagship ? 'Share your details' : 'Exchange Details' : 'Connect in your own way.'}
         closeLabel={panel === 'exchange' ? 'Close contact exchange' : 'Close Social Connections'}
         onKeyDown={(event) => {
           keyboardExitRef.current = event.key === 'Tab'
@@ -198,7 +208,7 @@ export function NetworkingPortal() {
           if (next instanceof Node && !event.currentTarget.contains(next) && (next !== triggerRef.current || keyboardExitRef.current)) dismiss(false)
           keyboardExitRef.current = false
         }}>
-        {panel === 'exchange' ? <NetworkExchange invitation={invitation} onExchange={() => setInvitation(false)} onDismiss={() => dismiss()} draft={draft} onDraft={setDraft} /> : undefined}
+        {panel === 'exchange' ? <NetworkExchange invitation={invitation} onExchange={() => setInvitation(false)} onDismiss={() => dismiss()} draft={draft} onDraft={setDraft} direct={flagship} /> : undefined}
       </SocialDrawer>}
     </div>
   )

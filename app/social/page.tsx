@@ -1,21 +1,25 @@
 import type { Metadata } from 'next'
-import { SocialPortal } from '@/components/social/SocialPortal'
+import { SocialStage } from '@/components/flagship/SocialStage'
 
 export const metadata: Metadata = {
-  title: 'Gary L. Mariner II — Executive Ecosystem Gateway',
-  description:
-    'A controlled ecosystem entry point for Gary L. Mariner II: executive AI transformation, systems architecture, implementation depth, and human-centered impact.',
+  keywords: [],
+  title: 'Gary L. Mariner II · Links',
+  description: 'Mariner Nexus, Austell Plaza, the Undugu Foundation and where to follow along.',
   openGraph: {
-    title: 'Gary L. Mariner II — Executive Ecosystem Gateway',
-    description:
-      'A cinematic, executive entry point into Gary L. Mariner II’s connected ecosystem.',
+    title: 'Gary L. Mariner II · Links',
+    description: 'Mariner Nexus, Austell Plaza, the Undugu Foundation and where to follow along.',
     url: 'https://www.garymariner.com/social',
     siteName: 'Gary L. Mariner II',
     type: 'website',
     images: [{ url: '/og-image.png', width: 600, height: 600 }],
   },
+  twitter: {
+    card: 'summary',
+    title: 'Gary L. Mariner II · Links',
+    description: 'Mariner Nexus, Austell Plaza, the Undugu Foundation and where to follow along.',
+  },
 }
 
 export default function SocialPage() {
-  return <SocialPortal />
+  return <SocialStage />
 }
