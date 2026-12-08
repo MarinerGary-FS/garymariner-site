@@ -66,7 +66,7 @@ export function PerspectiveField({ progressRef }: Props) {
 
       // Horizon
       const hz = build * w
-      ctx.strokeStyle = 'rgba(22,24,27,0.32)'
+      ctx.strokeStyle = 'rgba(235,242,255,0.6)'
       ctx.lineWidth = 1
       ctx.beginPath()
       ctx.moveTo(cx - hz, cy)
@@ -80,9 +80,9 @@ export function PerspectiveField({ progressRef }: Props) {
         const x2 = a.x + (cx - a.x) * build
         const y2 = a.y + (cy - a.y) * build
         const g = ctx.createLinearGradient(a.x, a.y, cx, cy)
-        g.addColorStop(0, 'rgba(22,24,27,0.2)')
-        g.addColorStop(0.7, 'rgba(22,24,27,0.05)')
-        g.addColorStop(1, 'rgba(22,24,27,0)')
+        g.addColorStop(0, 'rgba(235,242,255,0.34)')
+        g.addColorStop(0.7, 'rgba(235,242,255,0.1)')
+        g.addColorStop(1, 'rgba(235,242,255,0)')
         ctx.strokeStyle = g
         ctx.beginPath()
         ctx.moveTo(a.x, a.y)
@@ -97,9 +97,9 @@ export function PerspectiveField({ progressRef }: Props) {
         const l = project(-14, floorY, Z)
         const r = project(14, floorY, Z)
         if (l.z < near) continue
-        const a = fog(l.z) * 0.2 * build
+        const a = fog(l.z) * 0.3 * build
         if (a <= 0.005) continue
-        ctx.strokeStyle = `rgba(22,24,27,${a})`
+        ctx.strokeStyle = `rgba(235,242,255,${a})`
         ctx.beginPath()
         ctx.moveTo(l.x, l.y)
         ctx.lineTo(r.x, r.y)
@@ -123,7 +123,20 @@ export function PerspectiveField({ progressRef }: Props) {
           const b2 = project(side + depth, ceilY, Z)
           const d = fog(a1.z)
           const light = Math.exp(-Math.pow((Z - lightZ) / 1.6, 2))
-          ctx.fillStyle = light > 0.05 ? `rgba(214,67,27,${light * 0.14 * d})` : `rgba(22,24,27,${0.03 * d})`
+          // shadow cast across the floor, away from the light at the centre
+          const s1 = project(side + depth, floorY, Z)
+          const s2 = project(side + depth * 3.2, floorY, Z + 1.1)
+          const s3 = project(side + depth * 2.2, floorY, Z + 1.1)
+          ctx.fillStyle = `rgba(3,10,32,${0.32 * d * build})`
+          ctx.beginPath()
+          ctx.moveTo(a1.x, a1.y)
+          ctx.lineTo(s1.x, s1.y)
+          ctx.lineTo(s2.x, s2.y)
+          ctx.lineTo(s3.x, s3.y)
+          ctx.closePath()
+          ctx.fill()
+          // the fin itself: a dark solid face, lit red as the light passes
+          ctx.fillStyle = `rgba(8,22,56,${0.72 * d})`
           ctx.beginPath()
           ctx.moveTo(a1.x, a1.y)
           ctx.lineTo(a2.x, a2.y)
@@ -131,7 +144,11 @@ export function PerspectiveField({ progressRef }: Props) {
           ctx.lineTo(b1.x, b1.y)
           ctx.closePath()
           ctx.fill()
-          ctx.strokeStyle = `rgba(22,24,27,${(0.1 + light * 0.35) * d})`
+          if (light > 0.04) {
+            ctx.fillStyle = `rgba(226,40,36,${light * 0.85 * d})`
+            ctx.fill()
+          }
+          ctx.strokeStyle = `rgba(235,242,255,${(0.32 + light * 0.5) * d})`
           ctx.beginPath()
           ctx.moveTo(a1.x, a1.y)
           ctx.lineTo(a2.x, a2.y)
@@ -141,7 +158,7 @@ export function PerspectiveField({ progressRef }: Props) {
 
       // Vanishing point: the mark of vision
       const vpA = Math.max(0, build - 0.55) / 0.45
-      ctx.strokeStyle = `rgba(214,67,27,${0.9 * vpA * (1 - p)})`
+      ctx.strokeStyle = `rgba(239,59,51,${0.9 * vpA * (1 - p)})`
       ctx.beginPath()
       ctx.moveTo(cx - 9, cy)
       ctx.lineTo(cx + 9, cy)
@@ -151,7 +168,7 @@ export function PerspectiveField({ progressRef }: Props) {
       ctx.beginPath()
       ctx.arc(cx, cy, 4, 0, Math.PI * 2)
       ctx.stroke()
-      ctx.fillStyle = `rgba(22,24,27,${0.62 * vpA * (1 - p)})`
+      ctx.fillStyle = `rgba(235,242,255,${0.62 * vpA * (1 - p)})`
       ctx.font = '500 10px "IBM Plex Sans", system-ui, sans-serif'
       ctx.textBaseline = 'bottom'
       ctx.fillText('V I S I O N', cx + 12, cy - 8)
