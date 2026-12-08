@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import { FlagshipExperience } from '@/components/flagship/FlagshipExperience'
 
 // Isolated review route for the flagship candidate. Not linked from the live
@@ -19,5 +20,7 @@ export const metadata: Metadata = {
 }
 
 export default function FlagshipPreviewPage() {
+  // Review route: exists on preview deployments only, never in production.
+  if (process.env.VERCEL_ENV === 'production') notFound()
   return <FlagshipExperience />
 }

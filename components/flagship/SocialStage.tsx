@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
 import { FinLight } from './FinLight'
@@ -28,7 +29,7 @@ export function SocialStage() {
       <FinLight variant="brief" />
       <div className={s.room}>
         <header className={s.mast}>
-          <a href="/forge-preview/flagship">Gary Mariner</a>
+          <Link href="/">Gary Mariner</Link>
           <span>Where to find me.</span>
         </header>
 
