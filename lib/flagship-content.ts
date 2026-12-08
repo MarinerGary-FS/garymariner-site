@@ -84,15 +84,17 @@ export const floors = [
     body: 'Systems architecture, automation, business intelligence platforms, executive dashboards and advanced web experiences.',
     relation: 'Ideas into functioning infrastructure',
     href: 'https://www.marinernexus.com/',
+    linkName: 'Mariner Nexus',
   },
   {
     id: 'operations',
     level: '03',
-    name: 'Austell Plaza · Vest Loans ATL',
-    role: 'Operations and ownership representation · Technology and strategic operations',
-    body: 'Commercial real estate operations, asset management, partnerships and the daily work of making a business run better.',
+    name: 'Austell Plaza, Inc. \u00b7 Vest Loans ATL',
+    role: 'Operations manager and ownership representative \u00b7 Director of technology and strategic operations',
+    body: 'A commercial real estate ownership platform built around an established shopping center on Austell Road, and the daily work of asset management, partnerships and operations.',
     relation: 'Vision into execution',
-    href: null,
+    href: 'https://www.austellplazainc.com/',
+    linkName: 'Austell Plaza, Inc.',
   },
   {
     id: 'undugu',
@@ -102,6 +104,7 @@ export const floors = [
     body: 'Brotherhood, personal development, leadership, meaningful dialogue and collective growth.',
     relation: 'Leadership as service',
     href: 'https://www.undugu.org/',
+    linkName: 'Undugu Foundation',
   },
   {
     id: 'mans-bible',
@@ -111,6 +114,7 @@ export const floors = [
     body: 'An original concept and initiative.',
     relation: 'Individual ambition, collective impact',
     href: null,
+    linkName: null,
   },
 ] as const
 

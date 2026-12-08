@@ -202,7 +202,10 @@ export function FlagshipExperience() {
                       rel="noopener noreferrer"
                       className={s.floorLink}
                     >
-                      Visit<span className="sr-only"> {floor.name} (opens in a new tab)</span>
+                      {floor.linkName === floor.name ? 'Visit' : `Visit ${floor.linkName}`}
+                      <span className="sr-only">
+                        {floor.linkName === floor.name ? ` ${floor.linkName}` : ''} (opens in a new tab)
+                      </span>
                       <span aria-hidden="true"> ↗</span>
                     </a>
                   ) : null}
