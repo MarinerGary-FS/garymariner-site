@@ -3,36 +3,36 @@
    GLM monogram. Type: Newsreader for statements, IBM Plex Sans for annotation. */
 
 .root {
-  --ink: #0c0c0a;
-  --ink-2: #13130f;
-  --paper: #e8e2d4;
-  --paper-2: rgba(232, 226, 212, 0.66);
-  --paper-3: rgba(232, 226, 212, 0.42);
-  --line: rgba(232, 226, 212, 0.14);
-  --line-2: rgba(232, 226, 212, 0.26);
-  --amber: #c9a45c;
+  --bg: #f3f1ec;
+  --bg-2: #e9e6df;
+  --fg: #16181b;
+  --fg-2: rgba(22, 24, 27, 0.72);
+  --fg-3: rgba(22, 24, 27, 0.52);
+  --line: rgba(22, 24, 27, 0.11);
+  --line-2: rgba(22, 24, 27, 0.24);
+  --accent: #d6431b;
   --serif: var(--font-newsreader), Georgia, serif;
   --sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
   --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   position: relative;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--bg);
+  color: var(--fg);
   font-family: var(--sans);
   isolation: isolate;
 }
 
 .root::selection,
 .root *::selection {
-  background: rgba(201, 164, 92, 0.35);
-  color: var(--paper);
+  background: rgba(214, 67, 27, 0.35);
+  color: var(--fg);
 }
 
 .root a:focus-visible,
 .root button:focus-visible,
 .root [tabindex]:focus-visible {
-  outline: 1px solid var(--amber);
+  outline: 1px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -42,8 +42,8 @@
   top: -4rem;
   z-index: 60;
   padding: 0.6rem 0.9rem;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--fg);
+  color: var(--bg);
   font-size: 0.85rem;
 }
 .skip:focus {
@@ -56,7 +56,7 @@
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--accent);
 }
 .h2 {
   font-family: var(--serif);
@@ -64,7 +64,7 @@
   font-size: clamp(2rem, 4.4vw, 3.9rem);
   line-height: 1.04;
   letter-spacing: -0.015em;
-  color: var(--paper);
+  color: var(--fg);
   max-width: 18ch;
   text-wrap: balance;
 }
@@ -79,7 +79,7 @@
   max-width: 34rem;
   font-size: clamp(1rem, 1.25vw, 1.15rem);
   line-height: 1.7;
-  color: var(--paper-2);
+  color: var(--fg-2);
 }
 
 /* Monogram */
@@ -93,7 +93,7 @@
   font-family: var(--serif);
   font-size: 1.05rem;
   letter-spacing: 0.04em;
-  color: var(--paper);
+  color: var(--fg);
 }
 .mark span + span::before {
   content: '';
@@ -103,7 +103,7 @@
   margin-right: 0.3em;
   vertical-align: middle;
   border-radius: 50%;
-  background: var(--amber);
+  background: var(--accent);
 }
 
 /* Title block (navigation) */
@@ -120,23 +120,23 @@
   width: 100%;
   grid-template-columns: 1fr;
   border: 1px solid var(--line-2);
-  background: rgba(12, 12, 10, 0.82);
+  background: rgba(243, 241, 236, 0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  color: var(--paper);
+  color: var(--fg);
   text-align: left;
   cursor: pointer;
   transition: border-color 0.4s var(--ease);
 }
 .titleButton:hover {
-  border-color: rgba(201, 164, 92, 0.6);
+  border-color: rgba(214, 67, 27, 0.6);
 }
 .tbName {
   padding: 0.55rem 0.8rem;
   border-bottom: 1px solid var(--line);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--paper-2);
+  color: var(--fg-2);
 }
 .tbSheet {
   display: flex;
@@ -147,7 +147,7 @@
 .tbCode {
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
-  color: var(--amber);
+  color: var(--accent);
 }
 .tbSheetName {
   font-family: var(--serif);
@@ -166,12 +166,12 @@
   transition: background 0.6s var(--ease);
 }
 .tbTicks span[data-on] {
-  background: var(--amber);
+  background: var(--accent);
 }
 .sheetIndex {
   margin-bottom: 0.5rem;
   border: 1px solid var(--line-2);
-  background: rgba(12, 12, 10, 0.94);
+  background: rgba(243, 241, 236, 0.94);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -186,22 +186,22 @@
   padding: 0.6rem 0.8rem;
   font-family: var(--serif);
   font-size: 1rem;
-  color: var(--paper-2);
+  color: var(--fg-2);
   text-decoration: none;
 }
 .sheetIndex a span {
   font-family: var(--sans);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: var(--paper-3);
+  color: var(--fg-3);
   padding-top: 0.2rem;
 }
 .sheetIndex a:hover,
 .sheetIndex a[aria-current] {
-  color: var(--paper);
+  color: var(--fg);
 }
 .sheetIndex a[aria-current] span {
-  color: var(--amber);
+  color: var(--accent);
 }
 
 /* ===== A-01 Arrival ===== */
@@ -215,8 +215,8 @@
   height: 100svh;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 60% 40% at 64% 42%, rgba(201, 164, 92, 0.07), transparent 70%),
-    var(--ink);
+    radial-gradient(ellipse 60% 40% at 64% 42%, rgba(214, 67, 27, 0.07), transparent 70%),
+    var(--bg);
 }
 .arrivalCopy {
   position: absolute;
@@ -241,7 +241,7 @@
 }
 .arrivalRest {
   display: block;
-  color: var(--paper-3);
+  color: var(--fg-3);
   animation: rise 1.6s 1.25s var(--ease) both;
 }
 .executionMark {
@@ -268,7 +268,7 @@
   top: -5px;
   width: 1px;
   height: 11px;
-  background: var(--paper-2);
+  background: var(--fg-2);
 }
 .dimLine:first-child::before {
   left: 0;
@@ -280,7 +280,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.4em;
   text-transform: uppercase;
-  color: var(--paper-2);
+  color: var(--fg-2);
 }
 .scrollCue {
   position: absolute;
@@ -290,7 +290,7 @@
   font-size: 0.62rem;
   letter-spacing: 0.4em;
   text-transform: uppercase;
-  color: var(--paper-3);
+  color: var(--fg-3);
   opacity: calc(1 - var(--p, 0) * 4);
   animation: fadeIn 1s 3s both;
 }
@@ -335,7 +335,7 @@
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--accent);
   margin-bottom: clamp(2rem, 6vh, 4rem);
 }
 .pairs {
@@ -363,10 +363,10 @@
 }
 .pairFrom {
   text-align: right;
-  color: var(--paper-2);
+  color: var(--fg-2);
 }
 .pairTo {
-  color: var(--paper);
+  color: var(--fg);
   opacity: var(--local);
   transform: translateX(calc((1 - var(--local)) * -1.2rem));
   filter: blur(calc((1 - var(--local)) * 6px));
@@ -379,7 +379,7 @@
 .pairLine span {
   position: absolute;
   inset: 0;
-  background: var(--amber);
+  background: var(--accent);
   transform-origin: left;
   transform: scaleX(var(--local));
 }
@@ -390,14 +390,14 @@
   top: -5px;
   width: 1px;
   height: 11px;
-  background: var(--paper-3);
+  background: var(--fg-3);
 }
 .pairLine::before {
   left: 0;
 }
 .pairLine::after {
   right: 0;
-  background: var(--amber);
+  background: var(--accent);
   opacity: var(--local);
 }
 
@@ -408,7 +408,7 @@
   border-top: 1px solid var(--line);
   background:
     linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 8rem,
-    var(--ink);
+    var(--bg);
   background-blend-mode: normal;
 }
 .evidence::before {
@@ -416,7 +416,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, var(--ink) 0%, rgba(12, 12, 10, 0.86) 40%, var(--ink) 100%);
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(243, 241, 236, 0.86) 40%, var(--bg) 100%);
   pointer-events: none;
 }
 .evidence > * {
@@ -460,7 +460,7 @@
   padding: 0 1rem 0 0;
   border: 0;
   background: transparent;
-  color: var(--paper-2);
+  color: var(--fg-2);
   text-align: left;
   cursor: pointer;
   opacity: 0;
@@ -482,34 +482,34 @@
   align-self: center;
   width: 11px;
   height: 11px;
-  border: 1px solid var(--paper-2);
+  border: 1px solid var(--fg-2);
   border-radius: 50%;
-  background: var(--ink);
-  box-shadow: 0 0 0 0 rgba(201, 164, 92, 0);
+  background: var(--bg);
+  box-shadow: 0 0 0 0 rgba(214, 67, 27, 0);
   transition:
     background 0.5s var(--ease),
     border-color 0.5s var(--ease),
     box-shadow 0.8s var(--ease);
 }
 .node:hover {
-  color: var(--paper);
+  color: var(--fg);
 }
 .node[aria-pressed='true'] {
-  color: var(--paper);
+  color: var(--fg);
 }
 .node[aria-pressed='true']::after {
-  background: var(--amber);
-  border-color: var(--amber);
-  box-shadow: 0 0 0 7px rgba(201, 164, 92, 0.14);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 7px rgba(214, 67, 27, 0.14);
 }
 .node[aria-pressed='true'] .nodeIndex {
-  color: var(--amber);
+  color: var(--accent);
 }
 .nodeIndex {
   grid-row: 1;
   font-size: 0.7rem;
   letter-spacing: 0.14em;
-  color: var(--paper-3);
+  color: var(--fg-3);
   font-variant-numeric: tabular-nums;
 }
 .nodeName {
@@ -538,12 +538,12 @@
 .nodeDetail {
   margin-top: 2.5rem;
   padding-left: 1.2rem;
-  border-left: 1px solid var(--amber);
+  border-left: 1px solid var(--accent);
   max-width: 40rem;
   min-height: 3.4em;
   font-size: clamp(1.05rem, 1.4vw, 1.3rem);
   line-height: 1.6;
-  color: var(--paper);
+  color: var(--fg);
 }
 
 .outcomes {
@@ -572,7 +572,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--paper-3);
+  color: var(--fg-3);
 }
 .outcomeValue {
   margin: 1.1rem 0 0;
@@ -585,33 +585,33 @@
 }
 .outcomeFrom {
   font-size: clamp(1.1rem, 1.6vw, 1.5rem);
-  color: var(--paper-3);
+  color: var(--fg-3);
   text-decoration: line-through;
   text-decoration-thickness: 1px;
-  text-decoration-color: rgba(232, 226, 212, 0.3);
+  text-decoration-color: rgba(22, 24, 27, 0.3);
 }
 .outcomeArrow {
   display: inline-block;
   width: 1.4rem;
   height: 1px;
-  background: var(--amber);
+  background: var(--accent);
   align-self: center;
 }
 .outcomeTo {
   font-size: clamp(2.4rem, 3.8vw, 3.8rem);
   letter-spacing: -0.02em;
-  color: var(--paper);
+  color: var(--fg);
 }
 .outcomeUnit {
   font-family: var(--sans);
   font-size: 0.85rem;
-  color: var(--paper-2);
+  color: var(--fg-2);
 }
 .evidenceClosing {
   margin-top: 3rem;
   font-family: var(--serif);
   font-size: clamp(1.2rem, 1.8vw, 1.6rem);
-  color: var(--paper-2);
+  color: var(--fg-2);
   max-width: 32ch;
 }
 
@@ -632,7 +632,7 @@
 .scaleCaption {
   font-size: 0.95rem;
   line-height: 1.5;
-  color: var(--paper-2);
+  color: var(--fg-2);
 }
 .scaleBar {
   position: relative;
@@ -652,11 +652,11 @@
 }
 .scaleFrom {
   width: calc(var(--from) * 100%);
-  background: var(--paper-3);
+  background: var(--fg-3);
 }
 .scaleTo {
   width: calc(var(--to) * 100%);
-  background: var(--amber);
+  background: var(--accent);
   transition-delay: 0.5s;
 }
 [data-drawn] .scaleFrom,
@@ -679,13 +679,13 @@
   bottom: auto;
   top: 0.8rem;
   transform: translateX(-100%);
-  color: var(--paper-3);
+  color: var(--fg-3);
   font-size: 1rem;
 }
 .scaleTag[data-at='to'] {
   left: calc(var(--to) * 100%);
   transform: translateX(-100%);
-  color: var(--paper);
+  color: var(--fg);
 }
 [data-shrink] .scaleTag[data-at='to'] {
   left: auto;
@@ -711,7 +711,7 @@
 .building {
   position: relative;
   margin-top: clamp(3.5rem, 8vh, 5.5rem);
-  border-top: 1px solid var(--paper-3);
+  border-top: 1px solid var(--fg-3);
   padding: 0 clamp(1rem, 2vw, 2rem);
 }
 .columns {
@@ -769,7 +769,7 @@
 .floors .floor:hover,
 .floors .floor:focus-within {
   opacity: 1;
-  background: linear-gradient(90deg, rgba(201, 164, 92, 0.1), rgba(201, 164, 92, 0.015) 70%);
+  background: linear-gradient(90deg, rgba(214, 67, 27, 0.1), rgba(214, 67, 27, 0.015) 70%);
 }
 .floor::before {
   /* light passing through the floor plate when it is in use */
@@ -779,7 +779,7 @@
   right: 0;
   bottom: -1px;
   height: 1px;
-  background: var(--amber);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.9s var(--ease);
@@ -792,7 +792,7 @@
   padding-left: 0.2rem;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
-  color: var(--amber);
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 .floorName {
@@ -806,12 +806,12 @@
   margin-top: 0.6rem;
   font-size: 0.85rem;
   line-height: 1.5;
-  color: var(--paper-3);
+  color: var(--fg-3);
 }
 .floorBody {
   font-size: 1rem;
   line-height: 1.65;
-  color: var(--paper-2);
+  color: var(--fg-2);
 }
 .floorSide {
   display: flex;
@@ -824,13 +824,13 @@
   font-family: var(--serif);
   font-size: 1.1rem;
   line-height: 1.3;
-  color: var(--paper);
+  color: var(--fg);
 }
 .floorLink {
   font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--accent);
   text-decoration: none;
 }
 .floorLink:hover {
@@ -848,11 +848,11 @@
   right: 0;
   top: 0;
   height: 0.9rem;
-  border-bottom: 1px solid var(--paper-3);
+  border-bottom: 1px solid var(--fg-3);
   background: repeating-linear-gradient(
     -45deg,
     transparent 0 6px,
-    rgba(232, 226, 212, 0.18) 6px 7px
+    rgba(22, 24, 27, 0.18) 6px 7px
   );
 }
 .slabText {
@@ -887,7 +887,7 @@
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 50% 30%;
-  filter: grayscale(0.55) sepia(0.12) contrast(1.04) brightness(0.9);
+  filter: grayscale(0.35) contrast(1.02);
   clip-path: inset(100% 0 0 0);
   transition: clip-path 1.8s var(--ease);
 }
@@ -898,7 +898,7 @@
   position: absolute;
   width: 14px;
   height: 14px;
-  border-color: var(--amber);
+  border-color: var(--accent);
   border-style: solid;
   border-width: 0;
 }
@@ -936,7 +936,7 @@
   position: relative;
   padding: clamp(6rem, 14vh, 10rem) var(--gutter) clamp(9rem, 16vh, 11rem);
   border-top: 1px solid var(--line);
-  background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(201, 164, 92, 0.06), transparent 70%);
+  background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(214, 67, 27, 0.06), transparent 70%);
 }
 .entryTitle {
   font-family: var(--serif);
@@ -958,7 +958,7 @@
   gap: 1rem 2rem;
   padding: 1.6rem 0;
   border-bottom: 1px solid var(--line-2);
-  color: var(--paper);
+  color: var(--fg);
   text-decoration: none;
   transition:
     padding 0.6s var(--ease),
@@ -967,7 +967,7 @@
 .route:hover,
 .route:focus-visible {
   padding-left: 1rem;
-  background: linear-gradient(90deg, rgba(201, 164, 92, 0.08), transparent 80%);
+  background: linear-gradient(90deg, rgba(214, 67, 27, 0.08), transparent 80%);
 }
 .routeLabel {
   font-family: var(--serif);
@@ -975,15 +975,15 @@
   line-height: 1.1;
 }
 .route[data-primary] .routeLabel {
-  color: var(--amber);
+  color: var(--accent);
 }
 .routeNote {
   font-size: 0.95rem;
-  color: var(--paper-2);
+  color: var(--fg-2);
 }
 .routeArrow {
   text-align: right;
-  color: var(--amber);
+  color: var(--accent);
   font-size: 1.2rem;
 }
 .colophon {
@@ -994,7 +994,7 @@
   font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--paper-3);
+  color: var(--fg-3);
 }
 
 /* ===== Mobile compositions ===== */
@@ -1024,8 +1024,8 @@
   }
   .arrivalStage {
     background:
-      radial-gradient(ellipse 80% 30% at 50% 36%, rgba(201, 164, 92, 0.08), transparent 70%),
-      var(--ink);
+      radial-gradient(ellipse 80% 30% at 50% 36%, rgba(214, 67, 27, 0.08), transparent 70%),
+      var(--bg);
   }
   .arrivalCopy {
     bottom: 9.5rem;

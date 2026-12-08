@@ -23,14 +23,14 @@ export const translation = {
   pairs: [
     { from: 'Executive intent', to: 'Operational execution' },
     { from: 'Complexity', to: 'Shared clarity' },
-    { from: 'AI potential', to: 'Human adoption' },
+    { from: 'New technology', to: 'Human adoption' },
     { from: 'Vision', to: 'System architecture' },
   ],
 }
 
 export const evidence = {
   case: 'Digital Harmony',
-  hook: 'A customer operation rebuilt around AI workflows, automation and measurable growth.',
+  hook: 'A customer operation rebuilt around clear workflows, automation and measurable growth.',
   problem:
     'Growth was constrained by disconnected support workflows, manual handoffs and customer experience friction.',
   nodes: [
@@ -41,7 +41,7 @@ export const evidence = {
     },
     {
       id: 'assistant',
-      name: 'AI assistant',
+      name: 'Self-service',
       detail: 'Chatbot logic answers and resolves the requests that do not need a person.',
     },
     {
@@ -81,7 +81,7 @@ export const floors = [
     level: '04',
     name: 'Mariner Nexus',
     role: 'Founder, CEO and lead systems architect',
-    body: 'AI-native infrastructure, agentic systems and automation, business intelligence platforms, executive dashboards and advanced web experiences.',
+    body: 'Systems architecture, automation, business intelligence platforms, executive dashboards and advanced web experiences.',
     relation: 'Ideas into functioning infrastructure',
     href: 'https://www.marinernexus.com/',
   },
@@ -125,7 +125,7 @@ export const entry = {
   title: 'Entry into the system.',
   routes: [
     { label: 'Begin a conversation', href: '/contact', note: 'Start with the problem, not the tool.' },
-    { label: 'Mariner Nexus', href: 'https://www.marinernexus.com/', note: 'Systems architecture and AI infrastructure.' },
+    { label: 'Mariner Nexus', href: 'https://www.marinernexus.com/', note: 'Systems architecture and digital infrastructure.' },
     { label: 'Undugu Foundation', href: 'https://www.undugu.org/', note: 'Brotherhood, leadership and dialogue.' },
   ],
 }

@@ -6,6 +6,15 @@ import { FlagshipExperience } from '@/components/flagship/FlagshipExperience'
 export const metadata: Metadata = {
   title: 'Gary L. Mariner II',
   description: 'Between vision and execution is where transformation either lives or collapses.',
+  keywords: [],
+  openGraph: {
+    title: 'Gary L. Mariner II',
+    description: 'Between vision and execution is where transformation either lives or collapses.',
+  },
+  twitter: {
+    title: 'Gary L. Mariner II',
+    description: 'Between vision and execution is where transformation either lives or collapses.',
+  },
   robots: { index: false, follow: false, nocache: true },
 }
 

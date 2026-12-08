@@ -5,7 +5,7 @@ import { evidence } from '@/lib/flagship-content'
 import s from './flagship.module.css'
 
 // The Digital Harmony operating layer, drawn as the system it was: channels in,
-// AI resolution, routing, people, measurement. Each component is selectable so
+// self-service, routing, people, measurement. Each component is selectable so
 // the visitor can read what it does; outcomes hang off the drawing as
 // dimensions rather than as marketing tiles.
 export function EvidenceSystem() {
