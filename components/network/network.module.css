@@ -143,7 +143,7 @@
 }
 .root[data-tone='flagship'] .saveContact:hover,
 .root[data-tone='flagship'] .exchangeActions > button[type='submit']:hover,
-.root[data-tone='flagship'] .exchangeContent > button:first-of-type:hover { background: #ef3b33; }
+.root[data-tone='flagship'] .exchangeContent > button:first-of-type:hover { background: #b9221b; }
 .root[data-tone='flagship'] .secondaryPaths > :is(a,button):hover { color: #fff; border-color: #ef3b33; }
 .root[data-tone='flagship'] .signalRoom::before {
   content: '';

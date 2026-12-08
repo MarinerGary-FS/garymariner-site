@@ -8,6 +8,7 @@
   --line: rgba(201, 211, 255, 0.2);
   --red: #d92b23;
   --red-hi: #ef3b33;
+  --red-press: #b9221b;
   --serif: var(--font-newsreader), Georgia, serif;
   --sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
   position: relative;
@@ -157,7 +158,7 @@
   transition: background 0.2s;
 }
 .primary:hover {
-  background: var(--red-hi);
+  background: var(--red-press);
 }
 .paths {
   margin-top: 14px;

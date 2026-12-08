@@ -13,6 +13,7 @@ colors:
   line: "rgba(235, 242, 255, 0.16)"
   line-strong: "rgba(235, 242, 255, 0.34)"
   action: "#D92B23"
+  action-hover: "#B9221B"
   on-action: "#FFFFFF"
   periwinkle: "#C9D3FF"
   light-blue: "#5A78FF"
@@ -116,6 +117,9 @@ components:
     rounded: "{rounded.action}"
     padding: 16px 24px
     height: 60px
+  action-primary-hover:
+    backgroundColor: "{colors.action-hover}"
+    textColor: "{colors.on-action}"
   route-primary:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.tertiary}"
@@ -153,7 +157,7 @@ Near-black navy, cool white, and one red. Blue and purple exist only as light.
 - **Ink (`neutral`, `surface`):** the ground. Sheets run from `surface` down to `neutral`.
 - **Cool white (`primary`):** headlines and key text. `secondary` is for supporting copy and `text-quiet` for captions and indexes.
 - **Signal red (`tertiary`):** where you are, what is active, and the one route that matters. Use it for thin lines, ticks, markers, arrows and the primary route.
-- **Action red (`action`):** the fill behind white button text. It is darker than signal red so the text stays readable (4.9:1). Don't lighten it to signal red on hover: white text drops to 3.9:1.
+- **Action red (`action`):** the fill behind white button text. It is darker than signal red so the text stays readable (4.9:1). On hover it darkens to `action-hover` (6.4:1). Don't lighten it to signal red on hover: white text drops to 3.9:1.
 - **Blue and purple light (`light-blue`, `light-purple`):** low-opacity radial gradients, with blue from above and purple low on the right. Never use them for text, borders or buttons.
 - **Periwinkle:** small labels on `/social` and `/network` only.
 
