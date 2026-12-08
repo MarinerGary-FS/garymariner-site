@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
 import { garyContact } from '@/lib/vcard'
+import s from '@/components/contact/contact.module.css'
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -38,40 +38,33 @@ export function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="flex flex-col gap-3 p-5 md:p-6 rounded-lg border border-gold/25 bg-surface">
-        <div className="h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
-        <div className="flex flex-col gap-4 py-4">
-          <div className="flex items-center gap-3">
-            <span className="w-6 h-px bg-gold/60" />
-            <span className="text-xs font-sans text-gold uppercase tracking-[0.18em]">
-              Message prepared
-            </span>
-          </div>
-          <h3 className="font-display font-bold text-display-md text-white">
-            Your message is ready.
-          </h3>
-          <p className="font-sans text-sm text-white/55 leading-[1.85]">
-            Your email client should open with the context filled in. If it does not, email
-            {` ${garyContact.primaryEmail} `}directly.
-          </p>
-          <div className="mt-2">
-            <Button href="https://cal.com/garymariner" size="sm" external>
-              Begin a conversation
-            </Button>
-          </div>
-        </div>
+      <div className={s.success} role="status">
+        <p className={s.label}>Message prepared</p>
+        <h3 className={s.heading}>Your message is ready.</h3>
+        <p className={s.copy}>
+          Your email client should open with the context filled in. If it does not, email
+          {` ${garyContact.primaryEmail} `}directly.
+        </p>
+        <a
+          href="https://cal.com/garymariner"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={s.outline}
+        >
+          Begin a conversation
+        </a>
       </div>
     )
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      {/* Name + Email */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <form onSubmit={handleSubmit} className={s.form}>
+      <div className={s.pair}>
         <Field
           label="Full Name"
           name="name"
           type="text"
+          autoComplete="name"
           placeholder="Your name"
           value={form.name}
           onChange={handleChange}
@@ -81,6 +74,7 @@ export function ContactForm() {
           label="Email Address"
           name="email"
           type="email"
+          autoComplete="email"
           placeholder="you@company.com"
           value={form.email}
           onChange={handleChange}
@@ -88,20 +82,19 @@ export function ContactForm() {
         />
       </div>
 
-      {/* Company */}
       <Field
         label="Company / Organization"
         name="company"
         type="text"
+        autoComplete="organization"
         placeholder="Optional"
         value={form.company}
         onChange={handleChange}
       />
 
-      {/* Message */}
-      <div className="flex flex-col gap-2">
-        <label htmlFor="message" className="text-xs font-sans text-white/40 uppercase tracking-[0.14em]">
-          Message <span className="text-white/20">(required)</span>
+      <div className={s.field}>
+        <label htmlFor="message">
+          Message <span className={s.hint}>(required)</span>
         </label>
         <textarea
           id="message"
@@ -111,25 +104,22 @@ export function ContactForm() {
           placeholder="Describe the system, workflow, or execution gap you are trying to solve."
           required
           rows={5}
-          className="w-full bg-surface border border-border rounded-lg px-4 py-3.5 font-sans text-sm text-white/80 placeholder:text-white/20 leading-[1.7] focus:outline-none focus:border-gold/40 focus:ring-1 focus:ring-gold/20 transition-colors duration-200 resize-none"
+          className={s.input}
         />
       </div>
 
-      {/* Submit */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-2">
-        <Button
+      <div className={s.submitRow}>
+        <button
           type="submit"
-          size="md"
+          className={s.outline}
           disabled={status === 'submitting'}
-          className={status === 'submitting' ? 'opacity-60 pointer-events-none' : ''}
+          aria-disabled={status === 'submitting'}
         >
           {status === 'submitting' ? 'Preparing...' : 'Explore alignment'}
-        </Button>
+        </button>
 
         {status === 'error' && (
-          <p className="text-xs font-sans text-red-400/80">
-            Something went wrong. Please try again or email directly.
-          </p>
+          <p className={s.error}>Something went wrong. Please try again or email directly.</p>
         )}
       </div>
     </form>
@@ -140,28 +130,30 @@ interface FieldProps {
   label: string
   name: string
   type: string
+  autoComplete?: string
   placeholder?: string
   value: string
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
   required?: boolean
 }
 
-function Field({ label, name, type, placeholder, value, onChange, required }: FieldProps) {
+function Field({ label, name, type, autoComplete, placeholder, value, onChange, required }: FieldProps) {
   return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={name} className="text-xs font-sans text-white/40 uppercase tracking-[0.14em]">
+    <div className={s.field}>
+      <label htmlFor={name}>
         {label}
-        {required && <span className="text-white/20 ml-1">(required)</span>}
+        {required && <span className={s.hint}>(required)</span>}
       </label>
       <input
         type={type}
         id={name}
         name={name}
+        autoComplete={autoComplete}
         value={value}
         onChange={onChange}
         placeholder={placeholder}
         required={required}
-        className="w-full bg-surface border border-border rounded-lg px-4 py-3.5 min-h-[48px] font-sans text-sm text-white/80 placeholder:text-white/20 focus:outline-none focus:border-gold/40 focus:ring-1 focus:ring-gold/20 transition-colors duration-200"
+        className={s.input}
       />
     </div>
   )

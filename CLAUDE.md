@@ -28,6 +28,8 @@ Design and build GaryMariner.com as an immersive executive intelligence environm
 
 ## Source of Truth
 
+`DESIGN.md` in the repository root decides colors, typography, layout, shape, depth, motion and component styling. If `docs/source-of-truth/` disagrees on those, `DESIGN.md` wins. Those docs still guide positioning, narrative and copy.
+
 The new source of truth lives in `docs/source-of-truth/`.
 
 Implementation priority order:
@@ -46,8 +48,8 @@ Implementation priority order:
 12. `docs/source-of-truth/experience-implementation-blueprint.md`
 13. `docs/source-of-truth/phased-build-system.md`
 
-If there is any conflict:
-→ follow the highest document in this hierarchy.
+If these documents conflict with each other:
+→ follow the highest document in this hierarchy, except on the design topics above, where `DESIGN.md` decides.
 
 Legacy documents in `docs/` may be used only as supporting factual references for proof, case-study details, and historical context. They must not override the new source-of-truth hierarchy.
 
