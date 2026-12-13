@@ -121,6 +121,10 @@
 /* Monogram */
 .mark {
   position: absolute;
+  align-items: center;
+  min-height: 48px;
+  min-width: 48px;
+  margin-top: -0.75rem;
   top: clamp(1rem, 2.6vw, 2rem);
   left: var(--gutter);
   z-index: 50;
@@ -142,7 +146,13 @@
   background: var(--accent);
 }
 
-/* Title block (navigation) */
+/* Title block (navigation). It tucks away while the visitor scrolls down so it
+   never sits over what they are reading, and returns on scroll up. */
+.titleBlock[data-tucked]:not(:focus-within) {
+  transform: translateY(calc(100% + 2.5rem));
+  opacity: 0;
+  pointer-events: none;
+}
 .titleBlock {
   position: fixed;
   right: var(--gutter);
@@ -150,6 +160,7 @@
   z-index: 50;
   width: 17.5rem;
   font-size: 0.72rem;
+  transition: transform 0.5s var(--ease), opacity 0.5s var(--ease);
 }
 .titleButton {
   display: grid;
@@ -244,7 +255,7 @@
 /* ===== A-01 Arrival ===== */
 .arrival {
   position: relative;
-  height: 165svh;
+  height: 135svh;
 }
 .arrivalStage {
   position: sticky;
@@ -279,24 +290,104 @@
   opacity: calc(1 - var(--p, 0) * 2.2);
   transform: translateY(calc(var(--p, 0) * -8vh));
 }
+.arrivalName {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(3.4rem, 7.4vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  max-width: 9ch;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  animation: rise 1.8s 1.6s var(--ease) both;
+}
+.arrivalRole {
+  margin-top: clamp(1rem, 2vh, 1.4rem);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+  animation: fadeIn 1.4s 2.1s var(--ease) both;
+}
+.arrivalRole::before {
+  content: '';
+  display: inline-block;
+  width: 1.6rem;
+  height: 1px;
+  margin-right: 0.8rem;
+  vertical-align: middle;
+  background: var(--accent);
+}
 .arrivalTitle {
+  margin-top: clamp(1.6rem, 4vh, 2.6rem);
   text-shadow: 0 6px 30px rgba(0, 0, 0, 0.55);
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(2.35rem, 4.6vw, 4.6rem);
-  line-height: 1.04;
-  letter-spacing: -0.02em;
-  max-width: 19ch;
+  font-size: clamp(1.45rem, 2.3vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  max-width: 24ch;
   text-wrap: balance;
+}
+/* The portrait sits behind the copy and is revealed by the fin light: it wakes
+   out of the dark after the light does, with a cold rim from the key side. */
+.arrivalPortrait {
+  position: absolute;
+  right: clamp(0rem, 4vw, 5rem);
+  bottom: 0;
+  width: min(46vw, 72svh);
+  aspect-ratio: 1214 / 1618;
+  margin: 0;
+  pointer-events: none;
+  transform: translateY(calc(var(--p, 0) * -4vh)) scale(calc(1 + var(--p, 0) * 0.04));
+  transform-origin: 50% 100%;
+  -webkit-mask-image: radial-gradient(ellipse 52% 50% at 50% 42%, #000 50%, transparent 96%);
+  mask-image: radial-gradient(ellipse 52% 50% at 50% 42%, #000 50%, transparent 96%);
+  animation: portraitWake 3.2s 0.7s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+.arrivalPortraitImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  filter: saturate(0.85) contrast(1.08) brightness(0.92);
+}
+.arrivalPortrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 18% 40%, rgba(90, 174, 211, 0.22), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 85% 95%, rgba(112, 56, 210, 0.28), transparent 70%),
+    linear-gradient(180deg, transparent 55%, rgba(4, 9, 26, 0.85) 100%);
+  mix-blend-mode: soft-light;
+}
+.arrivalPortrait::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(4, 9, 26, 0.55) 0%, transparent 22%, transparent 62%, #04091a 98%);
+}
+@keyframes portraitWake {
+  from {
+    opacity: 0;
+    filter: brightness(0.15) blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
 }
 .arrivalLead {
   display: block;
-  animation: rise 1.8s 1.4s var(--ease) both;
+  animation: rise 1.8s 2.4s var(--ease) both;
 }
 .arrivalRest {
   display: block;
   color: var(--fg-3);
-  animation: rise 1.8s 1.9s var(--ease) both;
+  animation: rise 1.8s 2.8s var(--ease) both;
 }
 .executionMark {
   position: absolute;
@@ -370,7 +461,7 @@
 /* ===== A-02 Translation ===== */
 .translation {
   position: relative;
-  height: 340svh;
+  height: 230svh;
   --p: 0;
 }
 .translationStage {
@@ -551,6 +642,7 @@
 }
 .nodeIndex {
   grid-row: 1;
+  padding-left: 0.85rem;
   font-size: 0.74rem;
   letter-spacing: 0.14em;
   color: var(--fg-3);
@@ -568,8 +660,8 @@
   position: absolute;
   left: 5px;
   width: 80%;
-  top: -1.4rem;
-  height: 4.5rem;
+  top: -2.9rem;
+  height: 6rem;
   border: 1px dashed var(--line-2);
   border-bottom: 0;
   pointer-events: none;
@@ -877,17 +969,21 @@
   color: var(--fg);
 }
 .floorLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
   font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--fg);
   text-decoration: none;
-  border-bottom: 2px solid var(--accent);
-  padding-bottom: 0.2rem;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 .floorLink:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration-color: var(--fg);
 }
 .slab {
   position: relative;
@@ -950,8 +1046,8 @@
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: 50% 30%;
-  filter: contrast(1.05) saturate(0.95) brightness(0.95);
+  object-position: 40% 30%;
+  filter: contrast(1.05) saturate(0.95) brightness(0.86);
   mask-image:
     linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%),
     linear-gradient(0deg, transparent 0%, #000 34%);
@@ -1087,6 +1183,7 @@
   .tbName {
     display: none;
   }
+
   .tbSheet {
     padding: 0.7rem 0.9rem;
   }
@@ -1095,13 +1192,26 @@
   }
 
   .arrival {
-    height: 170svh;
+    height: 135svh;
   }
   .arrivalCopy {
-    bottom: 9.5rem;
+    bottom: 7.5rem;
+  }
+  .arrivalName {
+    font-size: clamp(3rem, 14vw, 4.4rem);
   }
   .arrivalTitle {
-    font-size: clamp(2.2rem, 10vw, 3.4rem);
+    font-size: clamp(1.25rem, 5.4vw, 1.6rem);
+  }
+  .arrivalPortrait {
+    top: 0;
+    right: 0;
+    bottom: auto;
+    width: 100%;
+    height: 66svh;
+    aspect-ratio: auto;
+    -webkit-mask-image: radial-gradient(ellipse 66% 58% at 50% 40%, #000 44%, transparent 92%);
+    mask-image: radial-gradient(ellipse 66% 58% at 50% 40%, #000 44%, transparent 92%);
   }
   .executionMark {
     bottom: 6rem;
@@ -1111,7 +1221,7 @@
   }
 
   .translation {
-    height: 300svh;
+    height: 210svh;
   }
   .translationStage {
     justify-content: flex-start;
@@ -1191,6 +1301,7 @@
   .nodeIndex {
     grid-column: 2;
     grid-row: 1;
+    padding-left: 0;
   }
   .nodeName {
     grid-column: 3;
@@ -1281,15 +1392,24 @@
   .relation {
     display: none;
   }
-  .floorBody {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .arrival,
+  .translation {
+    height: auto;
+  }
+  .arrivalStage,
+  .translationStage {
+    position: relative;
+  }
+  .arrival,
+  .translation {
+    --p: 0 !important;
+  }
+  .arrivalPortrait,
+  .arrivalName,
+  .arrivalRole,
   .arrivalLight,
   .arrivalLead,
   .arrivalRest,
