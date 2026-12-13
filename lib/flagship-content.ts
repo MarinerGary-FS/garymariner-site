@@ -21,7 +21,9 @@ export const arrival = {
 }
 
 export const translation = {
-  title: 'Vision needs intelligent execution.',
+  kicker: 'What I do',
+  title: 'I turn executive intent into systems people actually use.',
+  body: 'Leaders bring me in when the vision is clear but the operation can’t carry it: disconnected tools, manual handoffs, new systems nobody adopts. I map how the work really runs, design the system, and stay until people use it.',
   pairs: [
     { from: 'Executive intent', to: 'Operational execution' },
     { from: 'Complexity', to: 'Shared clarity' },
@@ -128,9 +130,10 @@ export const architect = {
 }
 
 export const entry = {
-  title: 'Entry into the system.',
+  title: 'Begin a conversation.',
+  body: 'It starts with a free call to understand what’s needed. If there’s a fit, a paid assessment maps how the work runs today and what to build first.',
   routes: [
-    { label: 'Begin a conversation', href: '/contact', note: 'Start with the problem, not the tool.' },
+    { label: 'Book a free first call', href: '/contact', note: 'Start with the problem, not the tool.' },
     { label: 'Mariner Nexus', href: 'https://www.marinernexus.com/', note: 'Systems architecture and digital infrastructure.' },
     { label: 'Undugu Foundation', href: 'https://www.undugu.org/', note: 'Brotherhood, leadership and dialogue.' },
   ],

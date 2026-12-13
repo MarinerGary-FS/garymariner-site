@@ -482,7 +482,31 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--fg);
-  margin-bottom: clamp(2rem, 6vh, 4rem);
+  margin-bottom: 1rem;
+}
+.translationHeadline {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  max-width: 22ch;
+  text-wrap: balance;
+  margin-bottom: clamp(1.8rem, 5vh, 3.2rem);
+}
+.translationBody {
+  margin-top: clamp(1.8rem, 5vh, 3rem);
+  max-width: 44rem;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--fg-2);
+}
+.entryBody {
+  margin-top: clamp(1.2rem, 3vh, 2rem);
+  max-width: 40rem;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--fg-2);
 }
 .pairs {
   list-style: none;
@@ -1225,7 +1249,20 @@
   }
   .translationStage {
     justify-content: flex-start;
-    padding-top: 6.5rem;
+    padding-top: 4.5rem;
+    padding-bottom: 2rem;
+  }
+  .translationHeadline {
+    font-size: clamp(1.55rem, 7vw, 2rem);
+    margin-bottom: 1.4rem;
+  }
+  .translationBody {
+    margin-top: 1.4rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .pairs {
+    gap: 0.9rem;
   }
   .pair {
     grid-template-columns: 1.5rem minmax(0, 1fr);
@@ -1235,7 +1272,7 @@
   .pairFrom {
     grid-column: 2;
     text-align: left;
-    font-size: clamp(1.3rem, 6vw, 1.8rem);
+    font-size: clamp(1.1rem, 5vw, 1.45rem);
   }
   .pairLine {
     grid-column: 1;
@@ -1265,7 +1302,7 @@
   }
   .pairTo {
     grid-column: 2;
-    font-size: clamp(1.5rem, 7vw, 2.1rem);
+    font-size: clamp(1.25rem, 5.8vw, 1.7rem);
     transform: translateY(calc((1 - var(--local)) * -0.6rem));
   }
 

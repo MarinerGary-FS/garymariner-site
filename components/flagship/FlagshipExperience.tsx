@@ -150,7 +150,8 @@ export function FlagshipExperience() {
         aria-labelledby="translation-title"
       >
         <div className={s.translationStage}>
-          <h2 id="translation-title" className={s.translationTitle}>
+          <p className={s.translationTitle}>{translation.kicker}</p>
+          <h2 id="translation-title" className={s.translationHeadline}>
             {translation.title}
           </h2>
           <ol className={s.pairs}>
@@ -171,6 +172,7 @@ export function FlagshipExperience() {
               </li>
             ))}
           </ol>
+          <p className={s.translationBody}>{translation.body}</p>
         </div>
       </section>
 
@@ -181,9 +183,7 @@ export function FlagshipExperience() {
       <section id="section" className={s.section} aria-labelledby="section-title">
         <header className={s.sectionHead}>
           <h2 id="section-title" className={s.h2}>
-            Separate organizations.
-            <br />
-            One structure underneath.
+            The organizations I build and serve.
           </h2>
           <p className={s.lede}>
             Each keeps its own name, people and purpose. Read across them and the same
@@ -265,6 +265,7 @@ export function FlagshipExperience() {
         <h2 id="entry-title" className={s.entryTitle}>
           {entry.title}
         </h2>
+        <p className={s.entryBody}>{entry.body}</p>
         <ul className={s.routes}>
           {entry.routes.map((route, i) => {
             const external = route.href.startsWith('http')
