@@ -21,7 +21,9 @@ export const arrival = {
 }
 
 export const translation = {
-  title: 'Vision needs intelligent execution.',
+  kicker: 'What I do',
+  title: 'I turn executive intent into systems people actually use.',
+  body: 'Leaders bring me in when the vision is clear but the operation can’t carry it: disconnected tools, manual handoffs, new systems nobody adopts. I map how the work really runs, design the system, and stay until people use it.',
   pairs: [
     { from: 'Executive intent', to: 'Operational execution' },
     { from: 'Complexity', to: 'Shared clarity' },
@@ -32,6 +34,7 @@ export const translation = {
 
 export const evidence = {
   case: 'Digital Harmony',
+  role: 'My role: three years at Digital Harmony (2019 to 2022), from Customer Service Manager to Director of Customer Service, leading a global support team across the USA, France and Pakistan.',
   hook: 'A customer operation rebuilt around clear workflows, automation and measurable growth.',
   problem:
     'Growth was constrained by disconnected support workflows, manual handoffs and customer experience friction.',
@@ -44,7 +47,7 @@ export const evidence = {
     {
       id: 'assistant',
       name: 'Self-service',
-      detail: 'Chatbot logic answers and resolves the requests that do not need a person.',
+      detail: 'Automation and self-service tools resolve the requests that do not need a person.',
     },
     {
       id: 'routing',
@@ -123,14 +126,15 @@ export const floors = [
 export const foundation = 'Technology should serve people.'
 
 export const architect = {
-  title: 'What people carry.',
+  title: 'The gap between the people who make decisions and the people on the ground is almost always a gap between systems. My work is closing it.',
   body: 'I look for the work people quietly take on to keep a promise, and the parts a system could carry for them.',
 }
 
 export const entry = {
-  title: 'Entry into the system.',
+  title: 'Begin a conversation.',
+  body: 'It starts with a free call to understand what’s needed. If there’s a fit, a paid assessment maps how the work runs today and what to build first.',
   routes: [
-    { label: 'Begin a conversation', href: '/contact', note: 'Start with the problem, not the tool.' },
+    { label: 'Book a free first call', href: '/contact', note: 'Start with the problem, not the tool.' },
     { label: 'Mariner Nexus', href: 'https://www.marinernexus.com/', note: 'Systems architecture and digital infrastructure.' },
     { label: 'Undugu Foundation', href: 'https://www.undugu.org/', note: 'Brotherhood, leadership and dialogue.' },
   ],
