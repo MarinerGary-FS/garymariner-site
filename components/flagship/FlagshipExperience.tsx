@@ -112,10 +112,10 @@ export function FlagshipExperience() {
           </div>
           <figure className={s.arrivalPortrait} aria-hidden="true">
             <Image
-              src="/images/glm-close-up.jpg"
+              src="/images/gary-studio-97.jpg"
               alt=""
-              width={1365}
-              height={1365}
+              width={1214}
+              height={1618}
               priority
               sizes="(min-width: 900px) 48vw, 100vw"
               className={s.arrivalPortraitImg}
@@ -239,10 +239,10 @@ export function FlagshipExperience() {
       <section id="architect" className={s.architect} aria-labelledby="architect-title">
         <figure className={s.plate} data-draw>
           <Image
-            src="/images/gary-studio-97.jpg"
-            alt="Gary L. Mariner II in a grey suit and open white collar, facing the camera."
-            width={1214}
-            height={1618}
+            src="/images/glm-business.jpg"
+            alt="Gary L. Mariner II in a grey suit and blue tie, seated in a leather chair."
+            width={1800}
+            height={1800}
             sizes="(min-width: 900px) 40vw, 86vw"
             className={s.plateImg}
           />

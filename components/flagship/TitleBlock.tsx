@@ -14,8 +14,8 @@ export function TitleBlock({ active }: { active: SheetId }) {
   const current = sheets.find((sheet) => sheet.id === active) ?? sheets[0]
   const index = sheets.indexOf(current)
 
-  // On phones the block sits over the reading column, so it tucks away while
-  // the visitor scrolls down and returns as soon as they scroll up or stop near the end.
+  // The block sits over the reading column, so it tucks away while the visitor
+  // scrolls down and returns as soon as they scroll up or reach the end.
   useEffect(() => {
     let last = window.scrollY
     let raf = 0
