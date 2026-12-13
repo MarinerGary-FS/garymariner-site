@@ -6,7 +6,7 @@ import s from '@/components/contact/contact.module.css'
 export const metadata: Metadata = {
   title: 'Explore Alignment — Gary L. Mariner II',
   description:
-    'Begin a controlled conversation about AI transformation, systems architecture, operational clarity, and intelligent execution.',
+    'Begin a conversation about systems architecture, operational clarity and intelligent execution.',
 }
 
 const expectations = [
@@ -16,7 +16,7 @@ const expectations = [
   },
   {
     title: 'Strategic fit',
-    description: 'The goal is to determine whether AI systems, automation, or digital infrastructure can create meaningful improvement.',
+    description: 'The goal is to determine whether systems, automation or digital infrastructure can create meaningful improvement.',
   },
   {
     title: 'Intelligent next step',
@@ -31,7 +31,7 @@ export default function ContactPage() {
         <p className={`${s.label} ${s.enter}`}>Controlled invitation</p>
         <h1 className={`${s.title} ${s.enter}`}>Explore alignment.</h1>
         <p className={`${s.intro} ${s.enter}`}>
-          Bring the operational friction, digital infrastructure gap, or AI workflow opportunity. We will identify whether the vision needs a system, a conversation, or a clearer execution path.
+          Bring the operational friction, digital infrastructure gap, or workflow opportunity. We will identify whether the vision needs a system, a conversation, or a clearer execution path.
         </p>
       </header>
 

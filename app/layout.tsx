@@ -5,24 +5,14 @@ import './globals.css'
 import './fonts.css'
 
 export const metadata: Metadata = {
-  title: 'Gary L. Mariner II — AI Systems Architect',
+  title: 'Gary L. Mariner II',
   description:
-    'AI transformation consultant, digital ecosystem architect, and business automation strategist building AI workflow automation, nonprofit digital infrastructure, and conversion-ready systems from Atlanta.',
-  keywords: [
-    'Gary L. Mariner II',
-    'AI Systems Architect',
-    'AI transformation consultant',
-    'digital ecosystem architect',
-    'business automation strategist',
-    'Mariner Nexus founder',
-    'Atlanta AI systems consultant',
-    'nonprofit digital infrastructure',
-    'AI workflow automation',
-  ],
+    'Between vision and execution is where transformation either lives or collapses.',
+  keywords: [],
   openGraph: {
-    title: 'Gary L. Mariner II — AI Systems Architect',
+    title: 'Gary L. Mariner II',
     description:
-      'AI workflow automation, digital infrastructure, and business operations architecture for modern organizations.',
+      'Between vision and execution is where transformation either lives or collapses.',
     url: 'https://garymariner.com',
     siteName: 'Gary L. Mariner II',
     type: 'website',
@@ -31,15 +21,15 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 600,
         height: 600,
-        alt: 'Gary L. Mariner II — AI Systems Architect for Business Operations',
+        alt: 'Gary L. Mariner II',
       },
     ],
   },
   twitter: {
     card: 'summary',
-    title: 'Gary L. Mariner II — AI Systems Architect',
+    title: 'Gary L. Mariner II',
     description:
-      'AI workflow automation, digital infrastructure, and business operations architecture for modern organizations.',
+      'Between vision and execution is where transformation either lives or collapses.',
     images: ['/og-image.png'],
   },
   metadataBase: new URL('https://garymariner.com'),
