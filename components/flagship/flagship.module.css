@@ -77,6 +77,15 @@
 }
 
 /* Shared type */
+.evidenceRole {
+  margin-top: 1.4rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--line-2);
+  max-width: 40rem;
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 1.6;
+  color: var(--fg);
+}
 .kicker {
   display: flex;
   align-items: center;

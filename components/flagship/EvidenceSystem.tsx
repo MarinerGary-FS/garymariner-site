@@ -21,6 +21,7 @@ export function EvidenceSystem() {
           {evidence.hook}
         </h2>
         <p className={s.lede}>{evidence.problem}</p>
+        <p className={s.evidenceRole}>{evidence.role}</p>
       </header>
 
       <div className={s.system} data-draw>

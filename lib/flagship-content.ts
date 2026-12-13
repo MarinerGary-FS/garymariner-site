@@ -34,6 +34,7 @@ export const translation = {
 
 export const evidence = {
   case: 'Digital Harmony',
+  role: 'My role: Director of Customer Service, 2019 to 2022. I led a global support team across the USA, France and Pakistan.',
   hook: 'A customer operation rebuilt around clear workflows, automation and measurable growth.',
   problem:
     'Growth was constrained by disconnected support workflows, manual handoffs and customer experience friction.',
@@ -46,7 +47,7 @@ export const evidence = {
     {
       id: 'assistant',
       name: 'Self-service',
-      detail: 'Chatbot logic answers and resolves the requests that do not need a person.',
+      detail: 'Automation and self-service tools resolve the requests that do not need a person.',
     },
     {
       id: 'routing',
