@@ -126,7 +126,7 @@ export const floors = [
 export const foundation = 'Technology should serve people.'
 
 export const architect = {
-  title: 'What people carry.',
+  title: 'The gap between the people who make decisions and the people on the ground is almost always a gap between systems. My work is closing it.',
   body: 'I look for the work people quietly take on to keep a promise, and the parts a system could carry for them.',
 }
 

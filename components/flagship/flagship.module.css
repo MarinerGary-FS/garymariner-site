@@ -1128,7 +1128,9 @@
 }
 .architectCopy .h2 {
   margin-top: 1rem;
-  font-size: clamp(2.6rem, 6vw, 5.4rem);
+  max-width: 24ch;
+  font-size: clamp(1.7rem, 2.7vw, 2.6rem);
+  line-height: 1.15;
 }
 
 /* ===== A-06 Entry ===== */
