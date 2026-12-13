@@ -11,7 +11,7 @@ export const inputLimits = Object.freeze({ fileBytes: 262144, totalBytes: 419430
 const configurations = Object.freeze({
   'tailwind.config.ts': approvedConfigHash,
   'postcss.config.mjs': '8cd22d703ac0dc5a95abe6176251ede17d8220ad2be9521a74fe3c1689fc34c5',
-  'next.config.ts': '28b7f00c1788640f7f1428e25391f66f652c823e89a6782793b0e11447041e75',
+  'next.config.ts': '2aab343918b01104c56a88d1f9e57868fe6d8d010b30d7fcc66cf788f24bef80',
 })
 const sourceExtensions = new Set(['.js', '.ts', '.jsx', '.tsx', '.mdx'])
 const textExtensions = new Set([...sourceExtensions, '.css'])
