@@ -627,7 +627,7 @@ Example nodes:
 * Gary Mariner  
 * Mariner Nexus  
 * Undugu Foundation  
-* Media / Black Relativity  
+* Media
 * Strategic Collaboration
 
 ---

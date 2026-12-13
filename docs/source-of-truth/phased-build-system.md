@@ -404,7 +404,6 @@ Including:
 
 * [Mariner Nexus](https://www.marinernexus.com/?utm_source=chatgpt.com)  
 * [Undugu Foundation](https://www.undugu.org/?utm_source=chatgpt.com)  
-* Black Relativity
 
 ---
 
