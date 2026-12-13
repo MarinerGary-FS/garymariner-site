@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { socialPrimaryAction, socialSecondaryAction } from '@/components/social/SocialHero'
+import { socialPrimaryAction, socialSecondaryAction } from '@/components/social/actions'
 import { emptyExchangeDraft, prepareExchange } from '@/lib/network-exchange-handoff'
 import type { ExchangeDraft, ExchangeErrors } from '@/lib/network-exchange-handoff'
 import styles from './network.module.css'
@@ -132,7 +132,7 @@ export function NetworkExchange({ theme, invitation, onExchange, onDismiss, draf
   if (direct && invitation) return <div className={st.exchangeContent}>
     <p>Want Gary to have your details too? Leave your name, how to reach you and where you met.</p>
     <button type="button" className={primary} onClick={onExchange}>Share My Details</button>
-    <button type="button" className={secondary} onClick={onDismiss}>Not Now</button>
+    <button type="button" className={secondary} onClick={onDismiss}>Not now</button>
     <p className={st.exchangePrivacy}>Saving Gary’s contact never requires sharing yours.</p>
   </div>
 
@@ -154,7 +154,6 @@ export function NetworkExchange({ theme, invitation, onExchange, onDismiss, draf
     </div>
     <div className={st.exchangeActions}>
       <button type="submit" className={primary} disabled={sending}>{sending ? 'Sending…' : 'Send to Gary'}</button>
-      <button type="button" className={secondary} onClick={clear}>Clear</button>
     </div>
     <p role="status" aria-atomic="true" className={st.exchangePrivacy}>{notice}</p>
     {manual && <div className={st.field}>
@@ -165,8 +164,8 @@ export function NetworkExchange({ theme, invitation, onExchange, onDismiss, draf
 
   if (invitation) return <div className={st.exchangeContent}>
     <p>Would you like to exchange details? Saving Gary’s contact does not require sharing yours.</p>
-    <button type="button" className={primary} onClick={onExchange}>Exchange Details</button>
-    <button type="button" className={secondary} onClick={onDismiss}>Not Now</button>
+    <button type="button" className={primary} onClick={onExchange}>Exchange details</button>
+    <button type="button" className={secondary} onClick={onDismiss}>Not now</button>
     <p className={st.exchangePrivacy}>Nothing is submitted here. You choose what to share through your own email app.</p>
   </div>
 

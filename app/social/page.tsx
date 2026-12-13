@@ -1,24 +1,11 @@
-import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/site-meta'
 import { SocialStage } from '@/components/flagship/SocialStage'
 
-export const metadata: Metadata = {
-  keywords: [],
+export const metadata = pageMeta({
+  path: '/social',
   title: 'Gary L. Mariner II · Links',
   description: 'Mariner Nexus, Austell Plaza, the Undugu Foundation and where to follow along.',
-  openGraph: {
-    title: 'Gary L. Mariner II · Links',
-    description: 'Mariner Nexus, Austell Plaza, the Undugu Foundation and where to follow along.',
-    url: 'https://www.garymariner.com/social',
-    siteName: 'Gary L. Mariner II',
-    type: 'website',
-    images: [{ url: '/og-image.png', width: 600, height: 600 }],
-  },
-  twitter: {
-    card: 'summary',
-    title: 'Gary L. Mariner II · Links',
-    description: 'Mariner Nexus, Austell Plaza, the Undugu Foundation and where to follow along.',
-  },
-}
+})
 
 export default function SocialPage() {
   return <SocialStage />

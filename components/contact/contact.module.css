@@ -61,9 +61,57 @@
 }
 
 .opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(2rem, 6vw, 5rem);
   padding-top: clamp(8.5rem, 20vh, 11rem);
   padding-bottom: clamp(3.5rem, 8vh, 5rem);
   border-bottom: 1px solid var(--line);
+}
+/* The portrait sits in cool light and dissolves into the dark at every edge. */
+.openingPortrait {
+  position: relative;
+  width: clamp(220px, 24vw, 340px);
+  margin-bottom: calc(-1 * clamp(3.5rem, 8vh, 5rem));
+}
+.openingPortrait::before {
+  content: '';
+  position: absolute;
+  inset: 10% -20% 0;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(90, 174, 211, 0.22), rgba(42, 95, 160, 0.16) 55%, transparent);
+  filter: blur(8px);
+}
+.openingPortrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image:
+    radial-gradient(ellipse 50% 52% at 50% 44%, #000 55%, transparent 100%);
+  filter: saturate(0.95) brightness(0.92);
+}
+.errorSummary {
+  padding: 0.75rem 1rem;
+  border-left: 2px solid var(--error);
+  color: var(--error);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.errorSummary:focus-visible {
+  outline-offset: 2px;
+}
+.errorSummary p,
+.errorSummary ul {
+  margin: 0;
+}
+.errorSummary ul {
+  padding-left: 1.1rem;
+}
+.errorSummary a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .label {
@@ -261,7 +309,7 @@
   border: 0;
   background: var(--action);
   color: #fff;
-  box-shadow: 0 18px 50px -14px rgba(217, 43, 35, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  box-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 .action:hover {
   background: var(--action-hover);
@@ -808,6 +856,14 @@ textarea.input {
 /* ---------- Breakpoints ---------- */
 
 @media (max-width: 899px) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .openingPortrait {
+    order: -1;
+    width: 180px;
+    margin: -2rem 0 0;
+  }
   .body {
     grid-template-columns: 1fr;
   }
@@ -865,5 +921,71 @@ textarea.input {
   .toggle span::before,
   .toggle span::after {
     transition: none;
+  }
+}
+
+/* ---------- 404 ---------- */
+
+.notFound {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(6rem, 14vh, 10rem);
+  padding-bottom: clamp(6rem, 14vh, 10rem);
+}
+.notFound .label {
+  margin-bottom: 1.5rem;
+}
+.notFoundRoutes {
+  max-width: 52rem;
+  margin: clamp(3rem, 7vh, 5rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-2);
+}
+.notFoundRoutes a {
+  display: grid;
+  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 72px;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+.notFoundRoutes a span {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+}
+.notFoundRoutes a[data-first] span,
+.notFoundRoutes a[data-first] svg {
+  color: var(--signal);
+}
+.notFoundRoutes small {
+  font-size: 0.95rem;
+  color: var(--fg-3);
+}
+.notFoundRoutes svg {
+  width: 18px;
+  height: 18px;
+}
+.notFoundRoutes a:hover {
+  border-color: var(--signal);
+}
+@media (max-width: 639px) {
+  .notFoundRoutes a {
+    grid-template-columns: minmax(0, 1fr) 20px;
+    gap: 0.25rem 1rem;
+  }
+  .notFoundRoutes small {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .notFoundRoutes svg {
+    grid-row: 1 / span 2;
+    grid-column: 2;
   }
 }

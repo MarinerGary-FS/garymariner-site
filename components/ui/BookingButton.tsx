@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import { cn } from '@/lib/utils'
 import { MEETING_TYPES, DEFAULT_CAL_LINK, type MeetingType } from '@/lib/cal-config'
 import { trackEvent } from '@/lib/analytics'
+import { ensureCal } from '@/lib/cal-embed'
 import s from '@/components/contact/contact.module.css'
 
 // Extend window with Cal embed API
@@ -60,9 +61,10 @@ export function BookingButton({
     triggerRef.current?.focus()
   }, [])
 
-  // Lock body scroll while the popup is open
+  // Lock body scroll while the popup is open, and start loading Cal.com
   useEffect(() => {
     if (!open) return
+    ensureCal()
     document.body.style.overflow = 'hidden'
     return () => { document.body.style.overflow = '' }
   }, [open])
@@ -97,6 +99,7 @@ export function BookingButton({
   }, [open, close])
 
   const openCal = useCallback((link: string) => {
+    ensureCal()
     if (typeof window !== 'undefined' && window.Cal) {
       window.Cal('modal', { calLink: link, config: { theme: 'dark' } })
     } else {

@@ -4,7 +4,7 @@ export const siteContent = {
     links: [
       { label: 'Mariner Nexus', href: 'https://www.marinernexus.com/' },
       { label: 'Undugu Foundation', href: 'https://www.undugu.org/' },
-      { label: 'Contact', href: '/contact' },
+      { label: 'Links', href: '/social' },
     ],
     cta: { label: 'Begin a conversation', href: '/contact' },
   },
@@ -210,14 +210,14 @@ export const siteContent = {
   },
 
   footer: {
-    tagline: 'Executive intelligence layer',
+    tagline: 'Founder and lead systems architect, Mariner Nexus',
     location: 'Atlanta, GA',
-    email: 'gary.mariner@gmail.com',
+    email: 'gary@marinernexus.com',
     links: [
+      { label: 'Home', href: '/' },
       { label: 'Mariner Nexus', href: 'https://www.marinernexus.com/' },
       { label: 'Undugu Foundation', href: 'https://www.undugu.org/' },
-      { label: 'Black Relativity', href: '/social' },
-      { label: 'Contact', href: '/contact' },
+      { label: 'Links', href: '/social' },
     ],
     social: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/gary-mariner-ii/' }],
     legal: `\u00a9 ${new Date().getFullYear()} Gary L. Mariner II. All rights reserved.`,

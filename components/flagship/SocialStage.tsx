@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
+import { garyContact, portrait } from '@/lib/vcard'
 import { FinLight } from './FinLight'
 import s from './social-stage.module.css'
 
@@ -36,10 +37,10 @@ export function SocialStage() {
         <main className={s.hero}>
           <div className={s.portrait}>
             <Image
-              src="/images/gary-portrait.jpg"
-              alt="Gary L. Mariner II"
-              width={2048}
-              height={3072}
+              src={portrait.src}
+              alt={portrait.alt}
+              width={portrait.width}
+              height={portrait.height}
               priority
               sizes="(min-width: 960px) 46vw, 100vw"
             />
@@ -49,7 +50,7 @@ export function SocialStage() {
             <h1 className={s.name}>
               Gary L.<span>Mariner II</span>
             </h1>
-            <p className={s.lead}>Founder and lead systems architect, Mariner Nexus.</p>
+            <p className={s.lead}>{garyContact.role}, {garyContact.organization}.</p>
 
             <div className={s.threshold}>
               <a
@@ -80,9 +81,9 @@ export function SocialStage() {
                 </a>
               ))}
               <a
-                href="/gary-mariner.vcf"
+                href={garyContact.vcardPath}
                 download="Gary-Mariner.vcf"
-                onClick={track('social_save_contact_click', 'Save my contact', '/gary-mariner.vcf')}
+                onClick={track('social_save_contact_click', 'Save my contact', garyContact.vcardPath)}
               >
                 <ArrowDown size={14} aria-hidden="true" /> Save contact
               </a>

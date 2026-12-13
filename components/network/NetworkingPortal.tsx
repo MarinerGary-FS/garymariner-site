@@ -5,21 +5,21 @@ import { ArrowDown, ArrowUpRight, Share2 } from 'lucide-react'
 import Image from 'next/image'
 import { IdentityBackdrop } from '@/components/social/IdentityBackdrop'
 import { SocialDrawer } from '@/components/social/SocialDrawer'
-import { socialPrimaryAction, socialSecondaryAction } from '@/components/social/SocialHero'
+import { socialPrimaryAction, socialSecondaryAction } from '@/components/social/actions'
 import type { KeyboardEvent } from 'react'
 import { NetworkExchange } from './NetworkExchange'
 import { emptyExchangeDraft } from '@/lib/network-exchange-handoff'
 import type { ExchangeDraft } from '@/lib/network-exchange-handoff'
+import { garyContact, portrait } from '@/lib/vcard'
+import styles from './network.module.css'
 
-const networkEmail = 'gary.mariner@gmail.com'
-const networkEmailHref = `mailto:${networkEmail}?subject=${encodeURIComponent('Great connecting — Gary Mariner')}`
+const networkEmailHref = `mailto:${garyContact.primaryEmail}?subject=${encodeURIComponent('Great connecting — Gary Mariner')}`
 function closeOnEscape(event: KeyboardEvent<HTMLElement>, open: boolean, onClose: () => void) {
   if (event.key !== 'Escape' || event.defaultPrevented || !open) return
   event.preventDefault()
   event.stopPropagation()
   onClose()
 }
-import styles from './network.module.css'
 
 export const networkUrl = 'https://www.garymariner.com/network'
 type SharePlatform = {
@@ -131,7 +131,7 @@ export function NetworkingPortal({ tone }: { tone?: 'flagship' } = {}) {
 
         <section className={styles.signalRoom} aria-labelledby="network-title">
           <div className={styles.portraitField}>
-            <Image src="/images/gary-portrait.jpg" alt="Gary L. Mariner II" width={2048} height={3072} priority
+            <Image src={portrait.src} alt={portrait.alt} width={portrait.width} height={portrait.height} priority
               sizes="(min-width: 1600px) 840px, (min-width: 960px) 56vw, (min-width: 640px) 440px, 86vw" />
           </div>
           <div className={styles.portraitAtmosphere} aria-hidden="true" />
@@ -143,7 +143,7 @@ export function NetworkingPortal({ tone }: { tone?: 'flagship' } = {}) {
             <p className={styles.positioning}>Technology, ideas &amp; good conversation.</p>
 
             <div className={styles.connectionThreshold}>
-              <a href="/network/gary-mariner.vcf" download="Gary-Mariner.vcf" className={`${socialPrimaryAction} ${styles.saveContact}`}
+              <a href={garyContact.vcardPath} download="Gary-Mariner.vcf" className={`${socialPrimaryAction} ${styles.saveContact}`}
                 aria-expanded={panel === 'exchange' && invitation} aria-controls="network-exchange"
                 onClick={(event) => {
                   triggerRef.current = event.currentTarget
@@ -151,18 +151,18 @@ export function NetworkingPortal({ tone }: { tone?: 'flagship' } = {}) {
                   setPanel('exchange')
                 }}
                 onKeyDown={(event) => closeOnEscape(event, panel === 'exchange' && invitation, () => dismiss())}>
-                <span>Save My Contact</span><ArrowDown size={20} aria-hidden="true" />
+                <span>Save my contact</span><ArrowDown size={20} aria-hidden="true" />
               </a>
               <div className={styles.secondaryPaths}>
                 <button type="button" aria-expanded={panel === 'social'} aria-controls="network-social"
                   onClick={(event) => show('social', event.currentTarget)}
                   onKeyDown={(event) => closeOnEscape(event, panel === 'social', () => dismiss())}>
-                  Social Connections <ArrowUpRight size={18} aria-hidden="true" />
+                  Social connections <ArrowUpRight size={18} aria-hidden="true" />
                 </button>
                 {flagship && <button type="button" aria-expanded={panel === 'exchange' && !invitation} aria-controls="network-exchange"
                   onClick={(event) => { triggerRef.current = event.currentTarget; setInvitation(false); setPanel('exchange') }}
                   onKeyDown={(event) => closeOnEscape(event, panel === 'exchange', () => dismiss())}>
-                  Leave Your Details <ArrowUpRight size={18} aria-hidden="true" />
+                  Leave your details <ArrowUpRight size={18} aria-hidden="true" />
                 </button>}
                 <a href="https://www.marinernexus.com/start" target="_blank" rel="noopener noreferrer">
                   Explore Mariner Nexus <ArrowUpRight size={18} aria-hidden="true" />
@@ -176,7 +176,7 @@ export function NetworkingPortal({ tone }: { tone?: 'flagship' } = {}) {
               <button type="button" className={styles.utilityButton} onClick={share} disabled={sharing}>
                 <Share2 size={15} aria-hidden="true" /> {sharing ? 'Sharing…' : 'Share'}
               </button>
-              <button type="button" className={styles.utilityButton} onClick={copyLink}>Copy Link</button>
+              <button type="button" className={styles.utilityButton} onClick={copyLink}>Copy link</button>
             </div>
             <p role="status" aria-atomic="true" className={styles.status}>{message}</p>
             {manualShare && <div className={styles.manualShare}>
@@ -197,8 +197,8 @@ export function NetworkingPortal({ tone }: { tone?: 'flagship' } = {}) {
       {panel && <SocialDrawer key={panel} id={`network-${panel}`} className={styles.drawerBackdrop} closeRef={closeRef}
         onClose={() => dismiss()} trackClicks={false} channels={personalChannels} announceNewTab
         eyebrow={panel === 'exchange' ? 'Continue the conversation' : 'Personal connections'}
-        title={panel === 'exchange' ? invitation ? 'Keep the conversation going.' : flagship ? 'Share your details' : 'Exchange Details' : 'Connect in your own way.'}
-        closeLabel={panel === 'exchange' ? 'Close contact exchange' : 'Close Social Connections'}
+        title={panel === 'exchange' ? invitation ? 'Keep the conversation going.' : flagship ? 'Share your details' : 'Exchange details' : 'Connect in your own way.'}
+        closeLabel={panel === 'exchange' ? 'Close contact exchange' : 'Close social connections'}
         onKeyDown={(event) => {
           keyboardExitRef.current = event.key === 'Tab'
           closeOnEscape(event, true, () => dismiss())
