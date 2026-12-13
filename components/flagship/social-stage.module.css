@@ -1,4 +1,4 @@
-/* /forge-preview/social: the link-in-bio, kept as simple as the business card.
+/* /social: the link-in-bio, kept as simple as the business card.
    Portrait in a brief fin-light pass, one red action, a short list of routes. */
 
 .root {
@@ -74,9 +74,10 @@
   right: -4%;
   width: min(56%, 800px);
   pointer-events: none;
+  /* Feather every edge so the photo dissolves into the room, never a box. */
   mask-image:
-    linear-gradient(90deg, transparent 0%, #000 22%, #000 82%, transparent 100%),
-    linear-gradient(0deg, transparent 0%, transparent 9%, #000 38%);
+    linear-gradient(90deg, transparent 0%, #000 40%, #000 74%, transparent 100%),
+    linear-gradient(0deg, transparent 0%, transparent 8%, #000 42%, #000 88%, transparent 100%);
   mask-composite: intersect;
   filter: saturate(1.04) contrast(1.05) brightness(0.95);
 }
@@ -153,8 +154,8 @@
   background: var(--red);
   color: #fff;
   font-size: 17px;
-  font-weight: 700;
-  box-shadow: 0 18px 50px -12px rgba(217, 43, 35, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  font-weight: 600;
+  box-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   transition: background 0.2s;
 }
 .primary:hover {
@@ -188,7 +189,8 @@
 }
 .utility a {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 48px;
+  min-width: 48px;
   align-items: center;
   gap: 6px;
   font-size: 13px;

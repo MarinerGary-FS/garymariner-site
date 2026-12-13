@@ -55,6 +55,8 @@ Legacy documents in `docs/` may be used only as supporting factual references fo
 
 Do not invent positioning outside of these documents.
 
+Do not mention or link Black Relativity anywhere on the site, in copy, navigation, footers or metadata, unless Leo explicitly approves bringing it back.
+
 ---
 
 ## Thinking Model

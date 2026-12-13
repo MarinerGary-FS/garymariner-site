@@ -1,26 +1,29 @@
-import type { Metadata } from 'next'
+import Image from 'next/image'
+import { pageMeta } from '@/lib/site-meta'
+import { portrait } from '@/lib/vcard'
 import { BookingButton } from '@/components/ui/BookingButton'
 import { ContactForm } from '@/components/sections/ContactForm'
 import s from '@/components/contact/contact.module.css'
 
-export const metadata: Metadata = {
-  title: 'Explore Alignment — Gary L. Mariner II',
+export const metadata = pageMeta({
+  path: '/contact',
+  title: 'Begin a conversation · Gary L. Mariner II',
   description:
-    'Begin a controlled conversation about AI transformation, systems architecture, operational clarity, and intelligent execution.',
-}
+    'Tell Gary L. Mariner II what you are trying to build or fix. He reads every note and replies directly.',
+})
 
 const expectations = [
   {
-    title: 'Operational clarity',
-    description: 'The conversation centers on where manual workload, disconnected tools, unclear workflows, or weak conversion pathways are costing the business.',
+    title: 'The real problem',
+    description: 'We start with where the work gets stuck: manual steps, disconnected tools, handoffs that drop things, or a plan nobody can execute.',
   },
   {
-    title: 'Strategic fit',
-    description: 'The goal is to determine whether AI systems, automation, or digital infrastructure can create meaningful improvement.',
+    title: 'An honest fit',
+    description: 'If a system, a process change or a different partner would serve you better, you will hear that plainly.',
   },
   {
-    title: 'Intelligent next step',
-    description: 'You leave with clearer diagnosis of the execution gap and a practical path for what should be built, connected, or simplified.',
+    title: 'A clear next step',
+    description: 'You leave knowing what should be built, connected or simplified first, and why.',
   },
 ]
 
@@ -28,22 +31,26 @@ export default function ContactPage() {
   return (
     <div className={s.page}>
       <header className={`${s.frame} ${s.opening}`}>
-        <p className={`${s.label} ${s.enter}`}>Controlled invitation</p>
-        <h1 className={`${s.title} ${s.enter}`}>Explore alignment.</h1>
-        <p className={`${s.intro} ${s.enter}`}>
-          Bring the operational friction, digital infrastructure gap, or AI workflow opportunity. We will identify whether the vision needs a system, a conversation, or a clearer execution path.
-        </p>
+        <div className={s.openingText}>
+          <h1 className={`${s.title} ${s.enter}`}>Start with the problem.</h1>
+          <p className={`${s.intro} ${s.enter}`}>
+            Bring the friction: the process that keeps breaking, the tools that don&apos;t talk to each other, the plan that
+            stalls between the meeting and the work. Gary reads every note himself.
+          </p>
+        </div>
+        <div className={`${s.openingPortrait} ${s.enter}`}>
+          <Image src={portrait.src} alt={portrait.alt} width={portrait.width} height={portrait.height} priority sizes="(min-width: 900px) 340px, 60vw" />
+        </div>
       </header>
 
       <div className={`${s.frame} ${s.body}`}>
         <div className={`${s.aside} ${s.enter}`}>
           <section className={s.direct} aria-labelledby="direct-title">
-            <p className={s.label}>Direct conversation</p>
             <h2 id="direct-title" className={s.heading}>
-              Begin with the business problem.
+              Talk it through.
             </h2>
             <p className={s.copy}>
-              A focused conversation about what you are trying to solve, what is creating friction, and whether intelligent infrastructure can move the work forward.
+              Pick a time for a focused call about what you are trying to solve and what is getting in the way.
             </p>
             <BookingButton>Begin a conversation</BookingButton>
           </section>
@@ -76,11 +83,11 @@ export default function ContactPage() {
         </div>
 
         <section className={`${s.writeFirst} ${s.enter}`} aria-labelledby="write-title">
-          <h2 id="write-title" className={s.label}>
-            Start with context
+          <h2 id="write-title" className={s.heading}>
+            Or write first.
           </h2>
           <p className={s.copy}>
-            Prefer to write first? Describe the workflow, automation, website, CRM, or operations challenge and I&apos;ll respond directly.
+            Describe the situation in a few lines. Gary will reply to your email directly.
           </p>
           <ContactForm />
         </section>

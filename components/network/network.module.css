@@ -10,7 +10,7 @@
 .manualShare { display: grid; max-width: 600px; gap: 12px; margin-top: 16px; font-size: 14px; }
 .manualShare input { min-width: 0; width: 100%; min-height: 48px; padding: 12px; border: 1px solid #71899d; background: #0b111a; color: #f5f7fa; font-size: 16px; border-radius: 12px; }
 .manualShare button { justify-self: start; padding: 12px 20px; }
-.drawerBackdrop::before { content: ''; position: fixed; inset: 0; z-index: -1; background: rgb(3 4 5 / .65); pointer-events: none; }
+.drawerBackdrop::before { content: ''; position: fixed; inset: 0; z-index: -1; background: rgb(4 9 26 / .82); pointer-events: none; }
 .exchangeContent { display: grid; gap: 16px; margin-top: 16px; font-size: 14px; line-height: 1.7; color: #f5f7fa; }
 .exchangeContent a { padding: 12px 16px; }
 .exchangeContent .emailLink { padding: 0; }
@@ -23,7 +23,7 @@
 }
 
 /* The existing SocialDrawer owns the glass shell; these are network-only contents. */
-.drawerBackdrop :global(.social-drawer) { scroll-padding: 16px; animation-name: networkGlassSettle; }
+.drawerBackdrop :global(.social-drawer) { scroll-padding: 16px; animation-name: networkGlassSettle; background: #071026; }
 .drawerBackdrop :global([data-social-icon]) > span > span:last-child { color: #b9c6d4; }
 .drawerBackdrop :global(.social-drawer) > div:first-child p { color: #b9c6d4; }
 .exchangeForm { display: grid; gap: 16px; margin-top: 16px; }
@@ -71,7 +71,7 @@
 .secondaryPaths > :is(a,button):hover { color: #b4d9dd; border-color: #b4d9dd; }
 .thresholdNote { margin-top: 16px; color: #b9c6d4; font-size: 13px; line-height: 1.6; }
 .utilityActions { margin-top: 20px; gap: 22px; }
-.utilityActions .utilityButton { display: inline-flex; min-height: 44px; padding: 8px 0; gap: 8px; align-items: center; background: transparent; border: 0; color: #b9c6d4; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+.utilityActions .utilityButton { display: inline-flex; min-height: 48px; padding: 8px 0; gap: 8px; align-items: center; background: transparent; border: 0; color: #b9c6d4; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
 .utilityButton:hover { color: #f5f7fa; }
 .status { max-width: 480px; }
 .footer { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; width: calc(100% - 96px); max-width: 1440px; margin: auto auto 0; min-height: 80px; border-top: 1px solid rgb(185 198 212 / .16); color: #aebdce; font-size: 12px; line-height: 1.6; }
@@ -127,7 +127,8 @@
     radial-gradient(ellipse 90% 40% at 50% 112%, rgb(42 95 160 / .42), transparent 70%),
     linear-gradient(180deg, #04091a, #071026 55%, #0c2142);
 }
-.root[data-tone='flagship'] :global(.social-particles) { opacity: .14; }
+/* DESIGN.md: no particles, and /network holds still (no looping drift). */
+.root[data-tone='flagship'] :global(.social-particles) { display: none; }
 .root[data-tone='flagship'] :focus-visible { outline-color: #ef3b33; }
 .root[data-tone='flagship'] .masthead > span { color: #c9d3ff; }
 .root[data-tone='flagship'] .eyebrow { color: #c9d3ff; }
@@ -139,7 +140,7 @@
 .root[data-tone='flagship'] .exchangeContent > button:first-of-type {
   background: #d92b23;
   color: #fff;
-  box-shadow: 0 18px 50px -12px rgb(217 43 35 / .55), inset 0 1px 0 rgb(255 255 255 / .22);
+  box-shadow: 0 16px 36px -16px rgb(0 0 0 / .8), inset 0 1px 0 rgb(255 255 255 / .18);
 }
 .root[data-tone='flagship'] .saveContact:hover,
 .root[data-tone='flagship'] .exchangeActions > button[type='submit']:hover,
@@ -159,11 +160,10 @@
     radial-gradient(closest-side at 70% 85%, rgb(120 60 220 / .3), transparent);
   filter: blur(10px);
 }
-/* Tone the studio-gray backdrop toward the room, and fade the bottom of the
-   photo far enough that its corner mark never shows. */
+/* Tone the studio-gray backdrop toward the room and feather every edge. */
 .root[data-tone='flagship'] .portraitField {
   filter: saturate(1.05) contrast(1.04);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 20%, #000 82%, transparent 100%), linear-gradient(0deg, transparent 0%, transparent 9%, #000 36%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 40%, #000 74%, transparent 100%), linear-gradient(0deg, transparent 0%, transparent 8%, #000 40%, #000 88%, transparent 100%);
 }
 .root[data-tone='flagship'] .portraitAtmosphere {
   background:
@@ -181,3 +181,6 @@
   }
   .root[data-tone='flagship'] .signalRoom::before { top: 0; right: -10%; width: 90vw; }
 }
+
+/* One action per drawer: Send stands alone, full width. */
+.root[data-tone='flagship'] .exchangeActions { grid-template-columns: 1fr; }

@@ -227,7 +227,8 @@ Animate `transform` and `opacity` where possible. Use CSS before adding a librar
 - **Capitalization:** sentence case for headlines and links.
 - **Calls to action:** "Begin a conversation", "Explore alignment", "Enter the ecosystem", "Build intelligently". Never "Book now", "Get started today" or "Free consultation".
 - **Avoid:** cutting-edge, disruptive, innovative solutions, leveraging AI, revolutionary, game-changing, next-generation, guru, expert, thought leader.
-- **Proof:** Digital Harmony leads and Radco supports. Show the before and after. Never add a metric, title or achievement that isn't already sourced in `@lib/flagship-content.ts`, `@lib/content.ts` or `@lib/scene-config.ts`.
+- **Proof:** Digital Harmony leads and Radco supports. Show the before and after. Never add a metric, title or achievement that isn't already sourced in `@lib/flagship-content.ts` or `@lib/content.ts`.
+- **Name and title:** Gary's title is "Founder and lead systems architect, Mariner Nexus" and his public email is gary@marinernexus.com. Read both from `@lib/vcard.ts`, which also builds the contact card; don't restate them elsewhere.
 - **Undugu Foundation** is an independent organization. Don't present it as a Mariner Nexus product.
 
 ## Components
@@ -258,5 +259,5 @@ Homepage styles live in `@components/flagship/flagship.module.css`.
 
 These are still in the code. Don't copy them into new work.
 
-- Tokens in `@lib/design-tokens.ts` and `@app/globals.css`: obsidian, ivory, sapphire `#5B7FFF` and cyan `#58C4DD`. Classes named "gold" actually render sapphire.
+- Tokens in `@app/globals.css` and `tailwind.config.ts`: obsidian, ivory, sapphire `#5B7FFF` and cyan `#58C4DD`. Classes named "gold" actually render sapphire.
 - The Inter fonts, color values and 8–40px corner radii in `@docs/source-of-truth/design-token-system.md`. Its principles on restraint still apply.

@@ -215,9 +215,6 @@ This includes:
 * editorial fragments  
 * public conversations
 
-Including:  
-Black Relativity
-
 ---
 
 ## **Emotional Function**

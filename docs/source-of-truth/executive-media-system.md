@@ -284,9 +284,6 @@ The user should feel:
 
 # **PODCAST SYSTEM**
 
-Including:  
-Black Relativity
-
 The podcast system should feel:  
 editorial and immersive.
 
