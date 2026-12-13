@@ -8,10 +8,34 @@ import s from './flagship.module.css'
 // sheet the visitor is on and opens the sheet index.
 export function TitleBlock({ active }: { active: SheetId }) {
   const [open, setOpen] = useState(false)
+  const [tucked, setTucked] = useState(false)
   const listId = useId()
   const rootRef = useRef<HTMLDivElement | null>(null)
   const current = sheets.find((sheet) => sheet.id === active) ?? sheets[0]
   const index = sheets.indexOf(current)
+
+  // On phones the block sits over the reading column, so it tucks away while
+  // the visitor scrolls down and returns as soon as they scroll up or stop near the end.
+  useEffect(() => {
+    let last = window.scrollY
+    let raf = 0
+    const check = () => {
+      raf = 0
+      const y = window.scrollY
+      const atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 40
+      if (Math.abs(y - last) < 6) return
+      setTucked(y > last && y > 120 && !atEnd)
+      last = y
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -30,7 +54,12 @@ export function TitleBlock({ active }: { active: SheetId }) {
   }, [open])
 
   return (
-    <div ref={rootRef} className={s.titleBlock} data-open={open ? '' : undefined}>
+    <div
+      ref={rootRef}
+      className={s.titleBlock}
+      data-open={open ? '' : undefined}
+      data-tucked={tucked && !open ? '' : undefined}
+    >
       <nav id={listId} aria-label="Sheets" className={s.sheetIndex} hidden={!open}>
         <ol>
           {sheets.map((sheet) => (

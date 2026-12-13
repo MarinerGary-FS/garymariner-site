@@ -14,6 +14,8 @@ export const sheets = [
 export type SheetId = (typeof sheets)[number]['id']
 
 export const arrival = {
+  name: 'Gary L. Mariner II',
+  role: 'Founder and lead systems architect, Mariner Nexus.',
   lead: 'Between vision and execution',
   rest: 'is where transformation either lives or collapses.',
 }

@@ -110,11 +110,26 @@ export function FlagshipExperience() {
           <div className={s.arrivalLight}>
             <FinLight />
           </div>
+          <figure className={s.arrivalPortrait} aria-hidden="true">
+            <Image
+              src="/images/glm-close-up.jpg"
+              alt=""
+              width={1365}
+              height={1365}
+              priority
+              sizes="(min-width: 900px) 48vw, 100vw"
+              className={s.arrivalPortraitImg}
+            />
+          </figure>
           <div className={s.arrivalCopy}>
-            <h1 id="arrival-title" className={s.arrivalTitle}>
+            <h1 id="arrival-title" className={s.arrivalName}>
+              {arrival.name}
+            </h1>
+            <p className={s.arrivalRole}>{arrival.role}</p>
+            <p className={s.arrivalTitle}>
               <span className={s.arrivalLead}>{arrival.lead}</span>{' '}
               <span className={s.arrivalRest}>{arrival.rest}</span>
-            </h1>
+            </p>
           </div>
           <div className={s.executionMark} aria-hidden="true">
             <span className={s.dimLine} />
