@@ -34,7 +34,7 @@ export const translation = {
 
 export const evidence = {
   case: 'Digital Harmony',
-  role: 'My role: Director of Customer Service, 2019 to 2022. I led a global support team across the USA, France and Pakistan.',
+  role: 'My role: three years at Digital Harmony (2019 to 2022), from Customer Service Manager to Director of Customer Service, leading a global support team across the USA, France and Pakistan.',
   hook: 'A customer operation rebuilt around clear workflows, automation and measurable growth.',
   problem:
     'Growth was constrained by disconnected support workflows, manual handoffs and customer experience friction.',
