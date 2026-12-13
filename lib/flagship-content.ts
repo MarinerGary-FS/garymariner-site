@@ -3,12 +3,12 @@
 // Do not add achievements, metrics or history that are not sourced.
 
 export const sheets = [
-  { id: 'arrival', code: 'A-01', name: 'Arrival' },
-  { id: 'translation', code: 'A-02', name: 'Translation' },
-  { id: 'evidence', code: 'A-03', name: 'Evidence' },
-  { id: 'section', code: 'A-04', name: 'Section' },
-  { id: 'architect', code: 'A-05', name: 'The architect' },
-  { id: 'entry', code: 'A-06', name: 'Entry' },
+  { id: 'arrival', code: 'A-01', name: 'Intro' },
+  { id: 'translation', code: 'A-02', name: 'What I do' },
+  { id: 'evidence', code: 'A-03', name: 'Proof' },
+  { id: 'section', code: 'A-04', name: 'Organizations' },
+  { id: 'architect', code: 'A-05', name: 'About' },
+  { id: 'entry', code: 'A-06', name: 'Work with me' },
 ] as const
 
 export type SheetId = (typeof sheets)[number]['id']
